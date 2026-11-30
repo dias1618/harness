@@ -1,0 +1,20 @@
+---
+description: Documentos técnicos de decisão por entrega, para arquiteto, pragmáticos e datados
+alwaysApply: true
+---
+
+# Documentação de decisões técnicas
+
+Quando uma entrega deixar decisões técnicas novas no código ou na integração, registre-as em documentos separados na documentação do projeto (preferência `.cursor/decisoes/`; se o repositório já usar pasta de docs técnica, use a convenção local e mantenha o mesmo conteúdo).
+
+Um arquivo por tema implementado naquela rodada, com nome `AAAA-MM-DD-titulo-curto.md` (data ISO e título do que foi feito).
+
+Público: arquiteto de software. Linguagem do ofício, didática no encadeamento do motivo. Predominantemente alto nível; desça o detalhe só para técnica incomum, integração não óbvia ou trade-off que o leitor precise avaliar.
+
+Escopo: decisões que entram na implementação atual. Não catalogue o roadmap. Mencione decisões futuras apenas quando a escolha de agora as prende ou altera.
+
+Estilo: direto e pragmático — o conjunto deve bastar para explicar o projeto, as escolhas e o que questionar, sem virar relatório extenso.
+
+Código: inclua trechos só quando forem essenciais para fluxo, técnica, ferramenta ou integração, ou quando o fluxo fugir do padrão do código-base.
+
+Procedimento completo, modelo de seções e relação com ADR do harness: skill `docs-decisoes-tecnicas` em `~/.cursor/skills/`.

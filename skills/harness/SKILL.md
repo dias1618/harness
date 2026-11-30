@@ -24,7 +24,7 @@ Classifique antes de delegar. Na dúvida entre curto e completo, prove que falta
 Declare em `estado.md`: curto ou completo.
 
 - **Curto.** REQ e IU já cobrem a correção, sem regra nova e sem tela. Delegue só o developer ([03](workflows/03-implementar-tdd.md)). Depois da função, pare para a pessoa testar. Sem commit e sem pergunta de Git. Reviewer só se a pessoa pedir ou se a IU não tiver comando de validação, e só depois desse teste.
-- **Completo.** [00](workflows/00-orquestrador.md). Análise primeiro se houver dúvida. Com tela, [06](workflows/06-designer.md) antes do tester. Uma função por vez. A revisão visual e o reviewer entram só depois da última função, quando a pessoa escolher Seguir.
+- **Completo.** [00](workflows/00-orquestrador.md). Análise primeiro se houver dúvida. Com tela, [06](workflows/06-designer.md) antes do tester. Uma entrega revisável (bloco em **Funções por ciclo**) por vez; tester e developer do mesmo bloco seguem sem portão entre si. A revisão visual e o reviewer entram só depois da última entrega, quando a pessoa escolher Seguir.
 
 Com `APROVADO` na IU, pare e abra o formulário da conversa nova (ver `00-conversa`).
 
@@ -32,19 +32,19 @@ Com `APROVADO` na IU, pare e abra o formulário da conversa nova (ver `00-conver
 
 Passe ao subagente apenas: pedido em uma frase; caminhos de `estado.md`, REQ, IU, plano, handoff ou revisão; status; `função atual`; rodada; proibições. Sem resumo do chat, sem corpo de REQ, IU, handoff ou diff.
 
-O subagente grava o artefato no `.cursor/` do projeto e devolve só o cartão em [templates/cartao-humano.md](templates/cartao-humano.md). Se `Preciso de você` for `nenhuma`, continue. Função entregue não é `nenhuma`: pare, mostre o cartão com o que abrir e o que experimentar, e abra o formulário. Sem commit e sem pergunta de Git. Pergunta aberta interrompe a delegação. Um papel não responde dúvida de outro e não abre o formulário.
+O subagente grava o artefato no `.cursor/` do projeto e devolve só o cartão em [templates/cartao-humano.md](templates/cartao-humano.md). Se `Preciso de você` for `nenhuma`, continue (tester → developer na mesma entrega). Entrega em `AGUARDANDO_TESTE` não é `nenhuma`: pare, mostre o cartão com o fluxo completo para experimentar, e abra o formulário. Sem commit e sem pergunta de Git. Pergunta aberta interrompe a delegação. Um papel não responde dúvida de outro e não abre o formulário.
 
 ## Portões
 
 Antes de cada portão que espera resposta, encerre processos do ciclo (rule `06-fechar-servidores`): servidores e jobs em background que o agente iniciou; alinhe **Processos do ciclo** em `estado.md` com `Nenhum`, salvo exceção na IU (ver workflow [03](workflows/03-implementar-tdd.md)).
 
-Pare e fale com a pessoa quando faltar regra de negócio, o risco da IU for ALTO sem aceite, o RED for inválido, a revisão chegar à terceira rodada, ou uma função tiver sido entregue. Sem commit e sem pergunta de Git. A próxima função espera Seguir. Na última, Seguir chama o reviewer e, se houver tela, o designer visual.
+Pare e fale com a pessoa quando faltar regra de negócio, o risco da IU for ALTO sem aceite, o RED for inválido, a revisão chegar à terceira rodada, ou uma entrega revisável tiver ido a `AGUARDANDO_TESTE`. Sem commit e sem pergunta de Git. A próxima entrega espera Seguir. Na última, Seguir chama o reviewer e, se houver tela, o designer visual.
 
 Só o agente do chat abre o formulário AskQuestion, no mesmo turno do cartão. Cada `prompt` é autocontido, nesta ordem: texto de **Alterado nesta rodada** em **Último cartão** de `estado.md`, **sem rótulo** (1 a 3 frases factuais; se vazio, 1–2 frases a partir de `Feito:`); **Preciso de você:** com a instrução; depois a pergunta. Tom do resumo: ver [templates/estado.md](templates/estado.md). Não repita só as opções na mensagem do chat. `Preciso de você: nenhuma` não abre formulário. Pedido de status sem decisão pendente mostra só o cartão. Até três perguntas, a mais bloqueante primeiro, só se forem independentes. A recomendada, se existir, vai na frente com `(Recommended)`.
 
 O papel grava o resumo no campo **Alterado nesta rodada** e a pergunta em `estado.md` e devolve o cartão de quatro linhas. O pai monta o formulário com resumo sem rótulo, `Preciso de você:` e Perguntas abertas. Campo livre é a resposta da pessoa, não um palpite do agente. Sem alternativa real, as opções são `A resposta está no campo livre` e `Ainda não sei — manter bloqueado`. Alternativa que o papel já encontrou entra no lugar desse par. O texto livre, quando for fato do produto, vira regra em `.cursor/requisitos/`. `Ainda não sei — manter bloqueado` deixa o status em `BLOQUEADO`.
 
-- Fim de função: o cartão diz o que abrir e o que experimentar. Opções: Seguir, Parar. Problema no campo livre não avança a função.
+- Fim de entrega: o cartão descreve o fluxo completo do bloco. Opções: Seguir, Parar. Problema no campo livre não avança a entrega.
 - Risco alto: Aceito o risco, Não aceito.
 - Depois da análise: Seguir no caminho completo, Parar.
 - IU aprovada: Encerrar esta conversa, Continuar nesta conversa sem abrir a próxima unidade.

@@ -46,14 +46,14 @@ Completo: regra nova, unidade nova ou comportamento ainda sem contrato.
 
 1. Architect publica o requisito e a unidade.
 2. Se há tela, o designer publica o contrato visual.
-3. O orquestrador grava a lista de funções e trata uma por vez.
-4. Tester deixa os testes dessa função falhando pelo motivo certo.
-5. Developer implementa essa função e roda o comando.
-6. O orquestrador para para você testar o sistema. O Git fica com você, fora do ciclo.
-7. Na última função, quando você escolher Seguir, o reviewer julga. Se há tela, o designer revisa o render ao mesmo tempo.
+3. O orquestrador grava a lista de **entregas revisáveis** (blocos em Funções por ciclo) e trata uma por vez.
+4. Tester escreve os testes de **todos** os critérios do bloco; os novos falham pelo motivo certo.
+5. Developer implementa o bloco inteiro e roda o comando — sem portão entre tester e developer.
+6. O orquestrador para para você testar o fluxo completo da entrega. O Git fica com você, fora do ciclo.
+7. Na última entrega, quando você escolher Seguir, o reviewer julga. Se há tela, o designer revisa o render ao mesmo tempo.
 8. Defeito de implementação, crítico ou alto, volta ao developer, no máximo duas vezes. Regra, plano ou teste voltam ao papel da causa. Na terceira, para em você ou no architect.
 
-Em dúvida entre analisar e implementar, a análise vem primeiro. Uma unidade por vez. Uma função por ciclo. A falha que originou este portão: a unidade inteira foi implementada antes da pessoa testar.
+Em dúvida entre analisar e implementar, a análise vem primeiro. Uma unidade por vez. Uma **entrega revisável** por ciclo (vários critérios e testes no mesmo bloco; portão só depois do developer). Evite fatiar por cenário de teste — isso gera revisões pequenas demais. Evite também implementar a IU inteira sem portão — a pessoa precisa testar antes da próxima fatia grande.
 
 ## Status
 
@@ -62,8 +62,8 @@ Em dúvida entre analisar e implementar, a análise vem primeiro. Uma unidade po
 | `BLOQUEADO` | Falta decisão sua, o risco é alto ou a spec mudou | Você, ou o architect |
 | `PRONTO_PARA_TESTES` | Requisito e unidade fechados. Com tela, o contrato visual também | Tester |
 | `RED` | Testes escritos e falhando como esperado | Developer |
-| `AGUARDANDO_TESTE` | A função foi entregue | Você testa o sistema. Com Seguir, a próxima função ou, na última, o reviewer |
-| `VALIDADO` | A última função já foi testada por você e você escolheu Seguir. Sem lista de funções, o comando da unidade passou | Reviewer (e designer, se há tela) |
+| `AGUARDANDO_TESTE` | A entrega revisável foi entregue | Você testa o fluxo do bloco. Com Seguir, a próxima entrega ou, na última, o reviewer |
+| `VALIDADO` | A última entrega já foi testada por você e você escolheu Seguir. Sem lista de entregas, o comando da unidade passou | Reviewer (e designer, se há tela) |
 | `ALTERACOES_NECESSARIAS` | Crítico ou alto, rodada 1 ou 2 | Developer se for defeito. Tester ou architect se a causa for outra |
 | `APROVADO` | Entrega aceita. O sensor foi executado e a revisão não tem achado impeditivo | Ninguém |
 | `CANCELADO` | Você cancelou | Ninguém |
@@ -74,7 +74,7 @@ A aprovação vale para a revisão gravada do requisito, da unidade e do plano d
 
 ## Quando o chat para
 
-Você recebe este cartão quando falta uma decisão, o risco é alto, a revisão estourou, uma função foi entregue, ou quando você pede o status. O harness não commita e não pergunta. Fora disso, fase que passou só atualiza o estado. No fim da função, o cartão diz o que abrir e o que experimentar.
+Você recebe este cartão quando falta uma decisão, o risco é alto, a revisão estourou, uma entrega foi entregue (`AGUARDANDO_TESTE`), ou quando você pede o status. O harness não commita e não pergunta. Fora disso, fase que passou só atualiza o estado. No fim da entrega, o cartão descreve o fluxo completo para experimentar.
 
 ```text
 Feito: [uma frase]
@@ -87,7 +87,7 @@ Resto: [um caminho]
 
 Toda parada que espera resposta abre, no mesmo turno, o formulário de perguntas do Cursor. Cada pergunta começa com **duas ou três frases**, diretas, do que foi feito nesta rodada — endpoint e campos, tela, documento ou teste — **sem título** e sem repetir o manual do produto. Em seguida vem **Preciso de você:**, no mesmo sentido do cartão. O chat continua curto; o detalhe fica só no formulário. As alternativas ficam no formulário, não no texto do cartão. São no máximo três, a mais bloqueante primeiro. O campo livre serve para uma resposta que não estava na lista. Sem alternativa real, as opções são escrever a resposta nesse campo ou manter bloqueado. Se você ainda não souber, nada é inventado no seu lugar.
 
-No fim da função, o formulário oferece Seguir e Parar. Um problema descrito no campo livre não avança a função. Risco alto pede Aceito o risco ou Não aceito. Depois de uma análise, Seguir no caminho completo ou Parar. Com a unidade aprovada, Encerrar esta conversa ou Continuar nesta conversa sem abrir a próxima unidade.
+No fim da entrega, o formulário oferece Seguir e Parar. Um problema descrito no campo livre não avança a entrega. Risco alto pede Aceito o risco ou Não aceito. Depois de uma análise, Seguir no caminho completo ou Parar. Com a unidade aprovada, Encerrar esta conversa ou Continuar nesta conversa sem abrir a próxima unidade.
 
 ## Memória na máquina
 

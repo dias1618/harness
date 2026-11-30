@@ -50,9 +50,9 @@ Resto:
 
 ## Funções
 
-Mesmos nomes e ordem da seção **Funções por ciclo** da IU.
+Mesmos nomes e ordem da seção **Funções por ciclo** da IU. Cada item é uma entrega revisável (bloco com vários critérios), não um cenário de teste.
 
-- [ ] [comportamento que a pessoa usa no sistema]
+- [ ] [entrega revisável — fluxo que a pessoa testa no portão]
 
 ## Processos do ciclo
 

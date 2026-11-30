@@ -43,19 +43,23 @@ sim | não
 
 ## Funções por ciclo
 
-Cada bloco espelha um item da lista em `estado.md`. Um ciclo tester → developer cobre só uma função.
+Cada bloco é uma **entrega revisável**: fatia vertical que a pessoa avalia no sistema em uma sessão (fluxo, tela ou API utilizável), não um cenário isolado de teste unitário. Vários critérios e vários testes podem — e em geral devem — viver no mesmo bloco.
 
-### [nome da função 1]
+Cada bloco espelha um item da lista em `estado.md`. Um ciclo tester → developer cobre **todo** o bloco (todos os critérios). O portão humano é por bloco, não por teste.
 
-- Critérios desta função:
+Tamanho: prefira 1–2 blocos por IU; no máximo 3 salvo dependência forte entre partes. Não abra bloco novo só para o segundo critério do mesmo fluxo.
+
+### [nome da entrega 1]
+
+- Critérios desta entrega (todos no mesmo ciclo tester → developer):
 - Arquivos prováveis:
-- Validação parcial, se couber:
+- O que a pessoa abre e experimenta no portão:
 
-### [nome da função 2]
+### [nome da entrega 2]
 
-- Critérios desta função:
+- Critérios desta entrega:
 - Arquivos prováveis:
-- Validação parcial, se couber:
+- O que a pessoa abre e experimenta no portão:
 
 ## Testes exigidos
 

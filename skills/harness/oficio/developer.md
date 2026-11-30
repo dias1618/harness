@@ -2,7 +2,7 @@
 
 Leia isto por inteiro antes de editar produção. Não edite teste do tester. Não amplie a unidade.
 
-Com `função atual` em `estado.md`, o escopo vem do bloco homônimo em **Funções por ciclo** na IU. Use `glob`/`grep` antes de abrir arquivos grandes.
+Com `função atual` em `estado.md`, o escopo é o bloco homônimo (entrega revisável): **todos** os critérios e testes novos desse bloco, até verde completo. Use `glob`/`grep` antes de abrir arquivos grandes.
 
 ## Clean code
 

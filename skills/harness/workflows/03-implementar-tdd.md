@@ -1,6 +1,6 @@
 # Workflow — Implementar (developer)
 
-Levar a função atual de `RED` a `AGUARDANDO_TESTE` sem alterar teste do tester.
+Levar a entrega atual (bloco em **Funções por ciclo**) de `RED` a `AGUARDANDO_TESTE` sem alterar teste do tester.
 
 Antes de editar, leia `~/.cursor/skills/harness/oficio/developer.md` por inteiro.
 
@@ -14,7 +14,7 @@ Leia `estado.md` e o bloco da **função atual** em **Funções por ciclo** na I
 
 ## 2. GREEN e REFACTOR
 
-A solução mais simples que respeita a função atual e faz o teste dela passar. Depois, clareza sem mudar comportamento. Não comece a próxima função.
+A solução mais simples que cumpre **todos** os critérios do bloco e faz passar **todos** os testes novos da entrega atual. Depois, clareza sem mudar comportamento. Não antecipe a próxima entrega. Não pare em `AGUARDANDO_TESTE` com critério do bloco ou teste novo ainda falhando.
 
 Proibido editar teste do tester, ampliar escopo ou mudar arquitetura fora da IU. Se precisar, pare em `BLOQUEADO`. Não commite e não faça ação de Git. O ciclo também não, e não pergunta.
 
@@ -32,6 +32,6 @@ Depois do sensor, derrube servidor ou watcher que tenha subido para o comando, s
 
 ## 4. Handoff
 
-Grave `.cursor/tecnico/handoffs/IU-XXX-handoff.md` ([handoff-desenvolvedor.md](../templates/handoff-desenvolvedor.md)). Marque só o critério da função atual. Não marque critério de função futura. Não use `VALIDADO` enquanto a pessoa não tiver testado a última função.
+Grave `.cursor/tecnico/handoffs/IU-XXX-handoff.md` ([handoff-desenvolvedor.md](../templates/handoff-desenvolvedor.md)). Marque todos os critérios do bloco da entrega atual. Não marque critério de entrega futura. Não use `VALIDADO` enquanto a pessoa não tiver testado a última entrega.
 
 Atualize `estado.md` para `AGUARDANDO_TESTE` e próximo papel `pessoa`. Em **Último cartão**, preencha **Alterado nesta rodada** conforme o [modelo](../templates/estado.md). Devolva só o cartão de quatro linhas. O resumo do handoff não é evidência para reviewer nem designer.

@@ -2,7 +2,7 @@
 
 Leia isto por inteiro antes de escrever testes. Não altere código de produção. Não redefina requisito.
 
-Com `função atual` em `estado.md`, a spec de produto vem do bloco homônimo em **Funções por ciclo** na IU, não da IU inteira.
+Com `função atual` em `estado.md`, a spec vem do bloco homônimo (entrega revisável) em **Funções por ciclo** na IU — **todos** os critérios desse bloco nesta rodada, não da IU inteira.
 
 ## TDD
 

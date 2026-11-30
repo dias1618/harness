@@ -31,7 +31,7 @@ Grave o caminho em `.cursor/memoria/estado.md` ([modelo](../templates/estado.md)
 | `PRONTO_PARA_TESTES` | tester ([02](02-testar-primeiro.md)) |
 | `RED` | developer ([03](03-implementar-tdd.md)) |
 | `AGUARDANDO_TESTE` | Pessoa. Não chame o próximo papel |
-| `VALIDADO` | reviewer ([04](04-revisar-entrega.md)); com tela, designer visual em paralelo. Só a última função, depois que a pessoa escolher Seguir |
+| `VALIDADO` | reviewer ([04](04-revisar-entrega.md)); com tela, designer visual em paralelo. Só a última entrega, depois que a pessoa escolher Seguir |
 | `ALTERACOES_NECESSARIAS`, rodada 1 ou 2, defeito de implementação | developer ([05](05-corrigir-revisao.md)) |
 | Expectativa de teste errada | tester ([02](02-testar-primeiro.md)). Se a spec mudou, a aprovação cai junto |
 | Regra ambígua, critério incompleto ou violação nascida do plano | architect ([01](01-descobrir-requisitos.md)), com nova aprovação |
@@ -54,17 +54,17 @@ Uma fase por vez, com contexto mínimo:
 - Status e rodada.
 - Proibições: developer não edita teste do tester; architect, designer e reviewer não editam código de produção; reviewer e designer visual não recebem o resumo do developer como evidência.
 
-Não cole o corpo dos documentos nem recapitule o chat. Mantenha **Processos do ciclo** em `estado.md` alinhado ao que o agente deixou rodando (ou `Nenhum`). Espere o cartão. `Preciso de você: nenhuma` segue e não abre formulário. Função entregue não é `nenhuma`: o cartão diz o que abrir e o que experimentar, e o formulário abre no mesmo turno. Qualquer pergunta vai para a pessoa. Pergunta aberta interrompe a delegação. Um papel não responde dúvida de outro e não abre o formulário. O pai lê `Alterado nesta rodada` e `Preciso de você` em **Último cartão** de `estado.md` (e o cartão devolvido) e Perguntas abertas; monta o AskQuestion com o resumo **sem rótulo**, depois `Preciso de você:`, em cada `prompt`, antes das opções.
+Não cole o corpo dos documentos nem recapitule o chat. Mantenha **Processos do ciclo** em `estado.md` alinhado ao que o agente deixou rodando (ou `Nenhum`). Espere o cartão. `Preciso de você: nenhuma` segue e não abre formulário — inclusive entre tester e developer da mesma entrega. Entrega em `AGUARDANDO_TESTE` não é `nenhuma`: o cartão descreve o fluxo completo, e o formulário abre no mesmo turno. Qualquer pergunta vai para a pessoa. Pergunta aberta interrompe a delegação. Um papel não responde dúvida de outro e não abre o formulário. O pai lê `Alterado nesta rodada` e `Preciso de você` em **Último cartão** de `estado.md` (e o cartão devolvido) e Perguntas abertas; monta o AskQuestion com o resumo **sem rótulo**, depois `Preciso de você:`, em cada `prompt`, antes das opções.
 
 ## 5. Funções
 
-Quando REQ, IU e, se houver tela, o contrato visual existem, grave em `estado.md` a lista ordenada. Cada item é um comportamento que a pessoa usa no sistema. Não reabra o requisito.
+Quando REQ, IU e, se houver tela, o contrato visual existem, grave em `estado.md` a lista ordenada. Cada item é uma entrega revisável (mesmo nome que o bloco na IU). Não reabra o requisito.
 
-Uma função por ciclo: tester, developer, parada. O harness não commita, não faz ação de Git e não pergunta. O cartão diz o que abrir e o que experimentar. O formulário oferece Seguir e Parar. Problema no campo livre não avança a função. A próxima função espera Seguir.
+Uma **entrega revisável** (bloco em **Funções por ciclo**) por ciclo: tester cobre todos os critérios do bloco, developer implementa o bloco inteiro, depois parada. Não reabra o tester na mesma entrega enquanto faltar critério do bloco. Entre tester e developer da mesma entrega, `Preciso de você: nenhuma` e o orquestrador segue sem formulário. O harness não commita, não faz ação de Git e não pergunta. O cartão descreve o fluxo completo da entrega. O formulário oferece Seguir e Parar. Problema no campo livre não avança a entrega. A próxima entrega espera Seguir.
 
-Reviewer e, se houver tela, designer visual só depois da última função, quando a pessoa escolher Seguir. Architect e o designer de contrato não refazem documento.
+Reviewer e, se houver tela, designer visual só depois da última entrega, quando a pessoa escolher Seguir. Architect e o designer de contrato não refazem documento.
 
-No caminho curto, o mesmo portão: depois da função, pare para o teste no sistema. Sem commit e sem pergunta de Git.
+No caminho curto, o mesmo portão: depois da entrega, pare para o teste no sistema. Sem commit e sem pergunta de Git.
 
 ## 6. Análise
 
@@ -72,7 +72,7 @@ Architect grava nota curta em `.cursor/tecnico/analises/` com [relatorio-analise
 
 ## 7. Revisão com tela
 
-Depois que a pessoa testou a última função e escolheu Seguir, lance reviewer e designer visual juntos. Junte os vereditos. Se a máquina estiver no limite de memória e a pessoa pedir, delegue em sequência (reviewer primeiro, designer visual depois), em vez de paralelo. CRÍTICO ou ALTO de implementação devolve ao developer. Regra, critério, plano ou expectativa de teste voltam ao papel da causa. Tela sem layout moderno, agradável, minimalista e profissional bloqueia. Mudança além disso a pessoa pede na revisão dela.
+Depois que a pessoa testou a última entrega e escolheu Seguir, lance reviewer e designer visual juntos. Junte os vereditos. Se a máquina estiver no limite de memória e a pessoa pedir, delegue em sequência (reviewer primeiro, designer visual depois), em vez de paralelo. CRÍTICO ou ALTO de implementação devolve ao developer. Regra, critério, plano ou expectativa de teste voltam ao papel da causa. Tela sem layout moderno, agradável, minimalista e profissional bloqueia. Mudança além disso a pessoa pede na revisão dela.
 
 ## 8. Parar
 
@@ -87,7 +87,7 @@ Campo livre é a resposta da pessoa. Sem alternativa real, as opções são `A r
 - Risco ALTO sem aceite. Opções: Aceito o risco, Não aceito.
 - RED inválido.
 - Terceira rodada de `ALTERACOES_NECESSARIAS`.
-- Função entregue. Sem commit e sem pergunta de Git. O cartão diz o que abrir e o que experimentar. Opções: Seguir, Parar. Problema no campo livre não avança a função.
+- Entrega revisável entregue (`AGUARDANDO_TESTE`). Sem commit e sem pergunta de Git. O cartão diz o que abrir e o que experimentar (fluxo inteiro da entrega). Opções: Seguir, Parar. Problema no campo livre não avança a entrega.
 - Conflito entre REQ, IU e o pedido. Não infira.
 - Pergunta aberta. Um papel não responde dúvida de outro.
 - Infraestrutura que impede a verificação. Grave `BLOQUEADO`. A tarefa não fica verificada.

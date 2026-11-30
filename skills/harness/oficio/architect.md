@@ -21,6 +21,10 @@ Decisão que vale para mais de uma unidade, ou que troca acoplamento por velocid
 - O que foi recusado, e por quê.
 - Tecnologia e integração pesam maturidade, operação e acoplamento. Preferência solta não é decisão.
 
+## Entrega revisável (Funções por ciclo)
+
+Cada bloco em **Funções por ciclo** é o que a pessoa testa no portão: fatia vertical utilizável (fluxo, tela ou API), com vários critérios no mesmo bloco. Não fatie por cenário de teste unitário. Prefira 1–2 blocos por IU; no máximo 3 salvo dependência forte. O cartão do portão descreve o fluxo inteiro do bloco (`O que a pessoa abre e experimenta` na IU).
+
 ## Requisito que o developer consegue atacar
 
 Separe funcional de não funcional. Não invente número.
