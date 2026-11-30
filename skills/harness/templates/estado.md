@@ -39,7 +39,7 @@ ou, até três, a mais bloqueante primeiro:
 
 Feito:
 Alterado nesta rodada:
-[1 a 3 frases factuais, só o que entrou nesta rodada: recurso, endpoint/rota, campos, tela ou artefato (REQ, IU, teste RED, contrato). Uma condição atípica só se for o ponto do teste (ex.: erro ao excluir se houver vínculo). Evite o que não mudou, happy path óbvio, motivação, tópicos, termos vagos; ~350 caracteres. Tom: "Criado o endpoint PUT /recursos/{id}; no body entram nome, tipo e ativo." | "A exclusão de recurso está disponível; retorna erro se estiver vinculado a outro." | "Registrada a regra de desconto no REQ-003; código de produto não foi alterado." | "Testes cobrem o cálculo de desconto; a produção ainda não implementa esse cálculo."]
+[1 a 2 frases simples, linguagem de produto: o que a pessoa passa a fazer ou o artefato gravado. Cite campos ou recurso só se ajudar no teste; uma exceção só se for o ponto não óbvio (ex.: não exclui se houver vínculo). Evite rotas, query string, POST/PUT, títulos de tela, passo a passo de salvar, mensagem de sucesso, validação óbvia, o que não mudou; ~200 caracteres. Bom: "Ficha de e-mail gerencial: incluir e alterar pela listagem." | "Alteração de recurso pelos campos nome, tipo e ativo." | "Exclusão de recurso; falha se estiver vinculado a outro." | "Regra de desconto registrada no REQ-003 (sem código de produto)." | "Testes do desconto em RED; produção ainda sem o cálculo." Ruim: descrever URL, método HTTP e fluxo técnico da ficha.]
 Preciso de você:
 Próximo:
 Resto:

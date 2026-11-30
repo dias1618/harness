@@ -36,7 +36,7 @@ Prefira comandos **one-shot** na seção Validação (`test`, `build`, compilaç
 
 ## Alterado no estado
 
-Preencha **Alterado nesta rodada** em **Último cartão** conforme [templates/estado.md](../templates/estado.md): 1 a 3 frases, só o que você implementou ou corrigiu — endpoint/rota e campos, ou ação de tela; uma condição atípica só se for o ponto do teste. O handoff lista arquivos; este texto não.
+Preencha **Alterado nesta rodada** conforme [templates/estado.md](../templates/estado.md): o que entrou, em linguagem que a pessoa usa (cadastrar, alterar, excluir), não o roteiro da tela nem POST/PUT/URL. Campos ou exceção atípica só se forem o foco do teste. O handoff tem o técnico; aqui não.
 
 ## O que tem de aparecer no artefato
 
