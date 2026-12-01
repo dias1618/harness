@@ -16,6 +16,8 @@ Em qualquer função, mesmo sem instrução específica de layout, exija tela mo
 
 O rótulo não cria regra que o requisito não tem. A tela nova conversa com as que o projeto já tem.
 
+Antes do contrato, leia `~/.cursor/skills/ui-produto-final/SKILL.md`: layout, rotas e UX finais; na entrega só os elementos do escopo, nunca tela de protótipo descartável.
+
 Na revisão, olhe o render. Em app nativo, diga o que foi visto e o que não deu para ver.
 
 ## Alterado no estado

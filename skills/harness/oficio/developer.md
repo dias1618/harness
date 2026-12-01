@@ -2,6 +2,8 @@
 
 Leia isto por inteiro antes de editar produção. Não edite teste do tester. Não amplie a unidade.
 
+Telas: `~/.cursor/skills/ui-produto-final/SKILL.md` — implementar shell e rotas finais; só o conteúdo muda com o escopo da unidade.
+
 Com `função atual` em `estado.md`, o escopo é o bloco homônimo (entrega revisável): **todos** os critérios e testes novos desse bloco, até verde completo. Use `glob`/`grep` antes de abrir arquivos grandes.
 
 ## Clean code

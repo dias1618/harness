@@ -2,6 +2,8 @@
 
 Leia isto por inteiro antes de publicar REQ, IU ou ADR. Não implemente código. Não invente regra de negócio. Sem stack fixa: a tecnologia entra só quando o projeto já a usa ou quando a pessoa escolhe.
 
+Com telas, REQ e IU seguem `~/.cursor/skills/ui-produto-final/SKILL.md` (estrutura e rotas de produto final; conteúdo parcial por IU).
+
 ## Desacoplar
 
 - Dependências apontam para o domínio.

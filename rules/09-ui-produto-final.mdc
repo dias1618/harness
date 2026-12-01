@@ -1,0 +1,12 @@
+---
+description: Toda tela já usa layout, rotas e UX de produto final
+alwaysApply: true
+---
+
+# UI de produto final
+
+Toda entrega de tela é **produto final** na forma: shell, navegação, hierarquia, rotas e padrões de UX definitivos. Não existem telas "de validação", "mínimas" ou intermediárias que depois seriam refeitas.
+
+O escopo da unidade pode mostrar **só os elementos necessários** à função atual (campos, ações, estados vazios parciais). O que não entra nesta entrega fica **ausente ou desabilitado de forma coerente com o produto**, não substituído por placeholder genérico de protótipo.
+
+Designer, architect e developer tratam cada tela como peça do sistema lançado: mesma linguagem visual, mesma estrutura de app, rotas nomeadas como produto. Comportamento novo que ainda não tem UI de negócio é coberto por testes ou encaixado na navegação final — não em layout descartável.
