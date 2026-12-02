@@ -1,0 +1,22 @@
+---
+description: Toda mudança que afete subida do sistema exige README na raiz atualizado (como colocar no ar)
+alwaysApply: true
+---
+
+# README e subida do sistema
+
+Sempre que uma entrega alterar **como o sistema sobe ou fica utilizável** em qualquer ambiente (`dev`, `test`, `prod`, CI ou container), atualize o **README da raiz do projeto** no **mesmo ciclo** da mudança — antes de encerrar o turno.
+
+**Conta como “afeta a subida”:** novas ou removidas variáveis de ambiente, perfis Spring, Docker/compose, migrações que mudem primeiro uso, bootstrap, confirmação de e-mail, JWT/CORS, portas, ordem de subida, dependências entre backend e apps, fail-fast em `prod`, credenciais de exemplo, fluxo “primeiro login” ou reset de banco para desenvolvimento.
+
+**No README (seção “Como colocar no ar” ou equivalente):**
+
+1. Ordem clara: pré-requisitos → banco → backend → apps (e o que pode rodar em paralelo).
+2. Blocos por ambiente (`dev`, `prod`, testes automatizados) quando o comportamento divergir.
+3. Tabela ou lista de variáveis obrigatórias vs opcionais, sem segredos reais (só placeholders).
+4. Primeiro uso vs banco já existente (ex.: bootstrap que só roda uma vez, migração que confirma usuários antigos).
+5. Sintoma comum → causa provável (ex.: login com credenciais do README que não existem no banco).
+
+Não duplique decisões longas: aponte para ADR/decisão em `.cursor/decisoes/` quando couber. Senhas e segredos de produção não entram no README.
+
+Se o projeto ainda não tiver README, crie-o com informe geral, tecnologias e como colocar no ar (skill harness).

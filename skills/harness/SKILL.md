@@ -1,6 +1,6 @@
 ---
 name: harness
-description: Orquestra o ciclo #harness — caminho curto (developer e validação) ou completo (architect, tester, developer, reviewer, e designer se houver tela). Cria o README do projeto quando não existir e o mantém com informe geral, tecnologias, principais bibliotecas e como colocar no ar. Use quando a mensagem contiver #harness, ao retomar uma IU, ao seguir o estado em .cursor/memoria/estado.md, ou quando o README da raiz faltar ou sair dessa forma. Não use se o projeto tiver .cursor/workflows/00-orquestrador-harness.md.
+description: Orquestra o ciclo #harness — caminho curto (developer e validação) ou completo (architect, tester, developer, reviewer, e designer se houver tela). No portão AGUARDANDO_TESTE sugere título e descrição de commit (pessoa commita por fora; ver templates/commit-sugerido.md). Cria o README do projeto quando não existir e o mantém com informe geral, tecnologias, principais bibliotecas e como colocar no ar. Use quando a mensagem contiver #harness, ao retomar uma IU, ao seguir o estado em .cursor/memoria/estado.md, ou quando o README da raiz faltar ou sair dessa forma. Não use se o projeto tiver .cursor/workflows/00-orquestrador-harness.md.
 ---
 
 # Harness
@@ -32,7 +32,7 @@ Com `APROVADO` na IU, pare e abra o formulário da conversa nova (ver `00-conver
 
 Passe ao subagente apenas: pedido em uma frase; caminhos de `estado.md`, REQ, IU, plano, handoff ou revisão; status; `função atual`; rodada; proibições. Sem resumo do chat, sem corpo de REQ, IU, handoff ou diff.
 
-O subagente grava o artefato no `.cursor/` do projeto e devolve só o cartão em [templates/cartao-humano.md](templates/cartao-humano.md). Se `Preciso de você` for `nenhuma`, continue (tester → developer na mesma entrega). Entrega em `AGUARDANDO_TESTE` não é `nenhuma`: pare, mostre o cartão com o fluxo completo para experimentar, e abra o formulário. Sem commit e sem pergunta de Git. Pergunta aberta interrompe a delegação. Um papel não responde dúvida de outro e não abre o formulário.
+O subagente grava o artefato no `.cursor/` do projeto e devolve só o cartão em [templates/cartao-humano.md](templates/cartao-humano.md). Se `Preciso de você` for `nenhuma`, continue (tester → developer na mesma entrega). Entrega em `AGUARDANDO_TESTE` não é `nenhuma`: pare, mostre o cartão com o fluxo completo para experimentar, depois a **sugestão de commit** lida de `estado.md` ([commit-sugerido.md](templates/commit-sugerido.md)), e abra o formulário. Sem commit e sem pergunta de Git. Pergunta aberta interrompe a delegação. Um papel não responde dúvida de outro e não abre o formulário.
 
 ## Portões
 

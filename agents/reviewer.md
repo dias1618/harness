@@ -1,8 +1,7 @@
 ---
 name: reviewer
+model: grok-4.7[context=256k,reasoning_effort=medium,fast=false]
 description: Revisor do harness. O orquestrador delega com #harness depois do handoff VALIDADO. Julga diff, REQ e sensor. Exige correção só em CRÍTICO ou ALTO, no máximo duas rodadas.
-model: inherit
-readonly: false
 ---
 
 # Revisor

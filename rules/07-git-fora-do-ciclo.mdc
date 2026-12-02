@@ -6,3 +6,5 @@ alwaysApply: true
 # Git fora do ciclo
 
 O harness não commita nem faz qualquer ação de Git no projeto, e não pergunta se é para commitar. A pessoa faz essas ações por fora do ciclo.
+
+No portão `AGUARDANDO_TESTE` (fim de uma entrega revisável ou caminho curto), o developer grava em `estado.md` título e descrição sugeridos para commit ([commit-sugerido.md](../skills/harness/templates/commit-sugerido.md)); o agente do chat mostra essa sugestão logo após o cartão de quatro linhas. Leitura de `git diff`/`git log` para montar o texto é permitida; `git add`, `commit`, `push` e equivalentes não.

@@ -1,8 +1,7 @@
 ---
 name: architect
+model: claude-sonnet-5-5[context=300k,reasoning_effort=medium]
 description: Arquiteto do harness. O orquestrador delega com #harness no caminho completo ou na análise, para elicitar regras e publicar REQ e IU. Não usar fora de #harness.
-model: inherit
-readonly: false
 ---
 
 # Arquiteto

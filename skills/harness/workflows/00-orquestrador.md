@@ -54,7 +54,7 @@ Uma fase por vez, com contexto mínimo:
 - Status e rodada.
 - Proibições: developer não edita teste do tester; architect, designer e reviewer não editam código de produção; reviewer e designer visual não recebem o resumo do developer como evidência.
 
-Não cole o corpo dos documentos nem recapitule o chat. Mantenha **Processos do ciclo** em `estado.md` alinhado ao que o agente deixou rodando (ou `Nenhum`). Espere o cartão. `Preciso de você: nenhuma` segue e não abre formulário — inclusive entre tester e developer da mesma entrega. Entrega em `AGUARDANDO_TESTE` não é `nenhuma`: o cartão descreve o fluxo completo, e o formulário abre no mesmo turno. Qualquer pergunta vai para a pessoa. Pergunta aberta interrompe a delegação. Um papel não responde dúvida de outro e não abre o formulário. O pai lê `Alterado nesta rodada` e `Preciso de você` em **Último cartão** de `estado.md` (e o cartão devolvido) e Perguntas abertas; monta o AskQuestion com o resumo **sem rótulo**, depois `Preciso de você:`, em cada `prompt`, antes das opções.
+Não cole o corpo dos documentos nem recapitule o chat. Mantenha **Processos do ciclo** em `estado.md` alinhado ao que o agente deixou rodando (ou `Nenhum`). Espere o cartão. `Preciso de você: nenhuma` segue e não abre formulário — inclusive entre tester e developer da mesma entrega. Entrega em `AGUARDANDO_TESTE` não é `nenhuma`: o cartão descreve o fluxo completo; em seguida mostre título e descrição de **Commit sugerido** em `estado.md` (rótulo `Sugestão de commit (você commita por fora):`); o formulário abre no mesmo turno. Qualquer pergunta vai para a pessoa. Pergunta aberta interrompe a delegação. Um papel não responde dúvida de outro e não abre o formulário. O pai lê `Alterado nesta rodada` e `Preciso de você` em **Último cartão** de `estado.md` (e o cartão devolvido) e Perguntas abertas; monta o AskQuestion com o resumo **sem rótulo**, depois `Preciso de você:`, em cada `prompt`, antes das opções.
 
 ## 5. Funções
 
@@ -87,7 +87,7 @@ Campo livre é a resposta da pessoa. Sem alternativa real, as opções são `A r
 - Risco ALTO sem aceite. Opções: Aceito o risco, Não aceito.
 - RED inválido.
 - Terceira rodada de `ALTERACOES_NECESSARIAS`.
-- Entrega revisável entregue (`AGUARDANDO_TESTE`). Sem commit e sem pergunta de Git. O cartão diz o que abrir e o que experimentar (fluxo inteiro da entrega). Opções: Seguir, Parar. Problema no campo livre não avança a entrega.
+- Entrega revisável entregue (`AGUARDANDO_TESTE`). Sem commit e sem pergunta de Git. O cartão diz o que abrir e o que experimentar (fluxo inteiro da entrega); depois a sugestão de commit do `estado.md`. Opções: Seguir, Parar. Problema no campo livre não avança a entrega.
 - Conflito entre REQ, IU e o pedido. Não infira.
 - Pergunta aberta. Um papel não responde dúvida de outro.
 - Infraestrutura que impede a verificação. Grave `BLOQUEADO`. A tarefa não fica verificada.

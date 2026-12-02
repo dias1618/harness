@@ -34,4 +34,4 @@ Depois do sensor, derrube servidor ou watcher que tenha subido para o comando, s
 
 Grave `.cursor/tecnico/handoffs/IU-XXX-handoff.md` ([handoff-desenvolvedor.md](../templates/handoff-desenvolvedor.md)). Marque todos os critérios do bloco da entrega atual. Não marque critério de entrega futura. Não use `VALIDADO` enquanto a pessoa não tiver testado a última entrega.
 
-Atualize `estado.md` para `AGUARDANDO_TESTE` e próximo papel `pessoa`. Em **Último cartão**, preencha **Alterado nesta rodada** conforme o [modelo](../templates/estado.md). Devolva só o cartão de quatro linhas. O resumo do handoff não é evidência para reviewer nem designer.
+Atualize `estado.md` para `AGUARDANDO_TESTE` e próximo papel `pessoa`. Em **Último cartão**, preencha **Alterado nesta rodada** e **Commit sugerido** (título e descrição) conforme o [modelo](../templates/estado.md) e [commit-sugerido.md](../templates/commit-sugerido.md). Devolva só o cartão de quatro linhas. O resumo do handoff não é evidência para reviewer nem designer.

@@ -40,6 +40,8 @@ Prefira comandos **one-shot** na seção Validação (`test`, `build`, compilaç
 
 Preencha **Alterado nesta rodada** conforme [templates/estado.md](../templates/estado.md): o que entrou, em linguagem que a pessoa usa (cadastrar, alterar, excluir), não o roteiro da tela nem POST/PUT/URL. Campos ou exceção atípica só se forem o foco do teste. O handoff tem o técnico; aqui não.
 
+Ao passar para `AGUARDANDO_TESTE`, preencha também **Commit sugerido** (título e descrição) conforme [templates/commit-sugerido.md](../templates/commit-sugerido.md): baseie-se no diff desta entrega e no estilo do `git log` do projeto. Não execute `commit` nem `add`.
+
 ## O que tem de aparecer no artefato
 
 - Handoff com risco residual. Se não houver, escreva Nenhum.

@@ -43,6 +43,11 @@ Alterado nesta rodada:
 Preciso de você:
 Próximo:
 Resto:
+Commit sugerido:
+Título:
+Descrição:
+
+(preencher ao ir para `AGUARDANDO_TESTE`; ver [commit-sugerido.md](commit-sugerido.md). O agente do chat exibe título e descrição após o cartão; não entra no AskQuestion.)
 
 ## Função atual
 

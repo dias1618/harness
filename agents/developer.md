@@ -1,8 +1,7 @@
 ---
 name: developer
+model: composer-2.5[fast=false]
 description: Desenvolvedor do harness. O orquestrador delega com #harness no caminho curto, após RED, ou na correção de revisão. Implementa produção sem editar testes do tester.
-model: inherit
-readonly: false
 ---
 
 # Desenvolvedor

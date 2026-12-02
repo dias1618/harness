@@ -74,7 +74,7 @@ A aprovação vale para a revisão gravada do requisito, da unidade e do plano d
 
 ## Quando o chat para
 
-Você recebe este cartão quando falta uma decisão, o risco é alto, a revisão estourou, uma entrega foi entregue (`AGUARDANDO_TESTE`), ou quando você pede o status. O harness não commita e não pergunta. Fora disso, fase que passou só atualiza o estado. No fim da entrega, o cartão descreve o fluxo completo para experimentar.
+Você recebe este cartão quando falta uma decisão, o risco é alto, a revisão estourou, uma entrega foi entregue (`AGUARDANDO_TESTE`), ou quando você pede o status. O harness não commita e não pergunta. Fora disso, fase que passou só atualiza o estado. No fim da entrega, o cartão descreve o fluxo completo para experimentar; em seguida vêm título e descrição sugeridos para commit.
 
 ```text
 Feito: [uma frase]
@@ -140,4 +140,4 @@ Entra no Git: `.gitignore`, `rules/`, `skills/`, `agents/`, `hooks.json` e `hook
 
 Fica de fora: `skills-cursor/`, `plugins/`, `plans/`, `projects/`, `commands/` e `subagents/`.
 
-O commit fica com você.
+O commit fica com você. Quando uma entrega vai para teste (`AGUARDANDO_TESTE`), o harness sugere título e descrição de commit com base no que foi implementado — você copia e commita por fora, se quiser.
