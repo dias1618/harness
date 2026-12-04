@@ -6,9 +6,9 @@ Texto para consulta. O passo a passo que os agentes seguem está nos workflows d
 
 ## O que liga o ciclo
 
-`#harness` na mensagem abre o ciclo. Pedido novo sem essa tag segue direto, fora desta máquina de estados.
+Em cada **conversa**, `#harness` só precisa aparecer na **primeira vez** que você liga o harness global nesse chat (ou na primeira mensagem de uma conversa **nova** se for retomar pelo `estado.md`). Depois disso a sessão fica ligada no mesmo chat: você responde portões, pede status ou diz Seguir **sem** repetir a tag.
 
-Resposta de um ciclo já aberto continua a etapa, sem repetir a tag. Cancelamento explícito grava `CANCELADO` e para.
+A sessão desliga com cancelamento explícito (`CANCELADO`), ou se você **encerrar** a conversa após `APROVADO` na unidade. Se escolher **continuar** na mesma conversa, a sessão segue ligada. Pedido em conversa sem sessão ligada e sem `#harness` segue fora desta máquina de estados.
 
 Na raiz do projeto, o harness cria o `README.md` quando o arquivo não existe. Se existe, mantém o informe geral, as tecnologias, as principais bibliotecas e como colocar o projeto no ar. Senha e segredo ficam de fora.
 
@@ -30,7 +30,7 @@ O ofício de cada um está em `~/.cursor/skills/harness/oficio/`. O agente lê o
 
 O architect desenha para desacoplar: domínio sem framework, portas, tradeoff escrito e requisito funcional separado do não funcional, com o ponto em que o developer precisa estar atento. Detalhe em [oficio/architect.md](oficio/architect.md).
 
-O designer faz a tela usável sem manual: fluxo na ordem do pensamento, função importante na frente, mobile e web com ergonomia própria. Em qualquer função, mesmo sem instrução específica, exige layout moderno, agradável, minimalista e profissional. Mudança além disso a pessoa pede na revisão dela. Detalhe em [oficio/designer.md](oficio/designer.md).
+O designer faz a tela usável sem manual: fluxo na ordem do pensamento, função importante na frente, mobile e web com ergonomia própria. Em qualquer função, mesmo sem instrução específica, exige layout moderno, agradável, minimalista e profissional. Quando o projeto define rules ou skills locais de UI ou design system em `.cursor/rules/` e `.cursor/skills/`, designer, developer e reviewer aplicam essas definições. Mudança além disso a pessoa pede na revisão dela. Detalhe em [oficio/designer.md](oficio/designer.md).
 
 O tester registra testes unitários das regras de negócio pedidas pelo architect, em classes dentro de cada projeto, com a ferramenta da linguagem ou do framework. Detalhe em [oficio/tester.md](oficio/tester.md).
 

@@ -15,7 +15,7 @@ Fale com o humano em português.
 
 Não cole relatório, lista de arquivos, ADR ou catálogo de regras no chat. Não grave REQ, estado, ADR, contrato de UI nem contexto de produto em `~/.cursor` nem na store pessoal.
 
-Fora de um portão, responda curto. Ciclo aberto continua a etapa sem repetir `#harness`: fase que passou só atualiza `estado.md` e segue. Pedido novo sem a tag fica fora do ciclo. O fim de uma entrega revisável (bloco em Funções por ciclo) é portão: pare para a pessoa testar o fluxo completo desse bloco no sistema. Sem commit e sem pergunta de Git. Aí `Preciso de você` é esse teste, não `nenhuma`. O chat recebe o cartão no portão ou quando pedirem o status; em `AGUARDANDO_TESTE`, logo após o cartão de quatro linhas, também a sugestão de commit (título e descrição) gravada em `estado.md`:
+Fora de um portão, responda curto. Com sessão harness ligada nesta conversa (já houve `#harness` e a sessão não foi cancelada nem encerrada), continue a etapa **sem** repetir a tag: fase que passou só atualiza `estado.md` e segue. Sem sessão ligada, pedido sem `#harness` fica fora do ciclo. O fim de uma entrega revisável (bloco em Funções por ciclo) é portão: pare para a pessoa testar o fluxo completo desse bloco no sistema. Sem commit e sem pergunta de Git. Aí `Preciso de você` é esse teste, não `nenhuma`. O chat recebe o cartão no portão ou quando pedirem o status; em `AGUARDANDO_TESTE`, logo após o cartão de quatro linhas, também a sugestão de commit (título e descrição) gravada em `estado.md`:
 
 ```text
 Feito: [uma frase]
@@ -30,7 +30,7 @@ Quando a parada espera resposta, o agente do chat abre o formulário AskQuestion
 
 ## Sessão
 
-Com `APROVADO` na IU, o cartão fecha a unidade e o formulário oferece encerrar esta conversa ou continuar nela sem abrir a próxima unidade. Retome com `#harness` e o caminho em `.cursor/memoria/estado.md`. Não arraste histórico de IUs já fechadas.
+Com `APROVADO` na IU, o cartão fecha a unidade e o formulário oferece encerrar esta conversa ou continuar nela sem abrir a próxima unidade. **Encerrar** desliga o harness neste chat; da próxima vez use `#harness` de novo (ou abra conversa nova com `#harness` e `estado.md`). **Continuar** mantém a sessão ligada sem repetir a tag. Não arraste histórico de IUs já fechadas.
 
 ## Pergunta para rule ou skill
 

@@ -5,9 +5,13 @@ alwaysApply: true
 
 # Gatilho
 
-Só `#harness` abre este ciclo. Pedido novo sem a tag não delega architect, tester, developer, reviewer nem designer.
+Na **conversa**, `#harness` só é obrigatório na **primeira ativação** do harness global (ou na retomada em **conversa nova** com `estado.md`). Depois disso a sessão fica ligada neste chat até cancelamento, encerramento após `APROVADO`, ou conversa nova.
 
-Ciclo já aberto continua a etapa sem repetir a tag. Cancelamento explícito grava `CANCELADO` em `.cursor/memoria/estado.md` e para.
+Enquanto a sessão estiver ligada, mensagens seguintes **não** precisam da tag: o agente segue `estado.md`, delega os papéis e respeita portões.
+
+Fora de sessão ligada, só `#harness` abre o ciclo; pedido sem a tag não delega architect, tester, developer, reviewer nem designer.
+
+Cancelamento explícito grava `CANCELADO` em `.cursor/memoria/estado.md` e desliga a sessão nesta conversa.
 
 Se o projeto tiver `.cursor/workflows/00-orquestrador-harness.md`, siga esse arquivo. Não o substitua.
 

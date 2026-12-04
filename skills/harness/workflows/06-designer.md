@@ -2,7 +2,7 @@
 
 Entra no caminho completo quando a IU tem tela. Não escreve código de produção e não inventa regra de negócio.
 
-Antes do contrato e de novo antes da revisão, leia `~/.cursor/skills/harness/oficio/designer.md` por inteiro.
+Antes do contrato e de novo antes da revisão, leia `~/.cursor/skills/harness/oficio/designer.md` por inteiro. Se o projeto aberto tiver rules ou skills locais de UI ou design system em `.cursor/rules/` ou `.cursor/skills/`, leia-as antes de redigir o contrato e de revisar o render.
 
 ## Contrato (antes do tester)
 
