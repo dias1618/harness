@@ -1,0 +1,27 @@
+---
+description: Integrações externas em dev com adaptador fake (como código em log); implementação real só em prod quando o produto fechar.
+alwaysApply: true
+---
+
+# Integração externa — dev fake, prod real
+
+Enquanto o produto está em desenvolvimento, **não exija** credencial, OAuth, fila ou API paga de terceiro no fluxo diário de `dev` nem no teste manual da pessoa.
+
+## Padrão obrigatório
+
+- **Porta hexagonal** no domínio; **dois adaptadores** por integração quando o comportamento diverge por ambiente.
+- **`dev`:** adaptador fake ou log — comportamento determinístico, documentado no README (ex.: token prefixado, código no log, gateway injetável nos testes). O app em **debug** usa UI simulada quando a integração for de login ou consentimento (sem abrir OAuth/SDK real).
+- **`prod`:** adaptador real — validação criptográfica, segredos só em ambiente, fail-fast se configuração obrigatória faltar.
+- **Testes automatizados:** fake da porta ou perfil `dev`; **sem** chamada à internet nem segredo de produção.
+
+## REQ, IU e README
+
+- Registrar a política dev/prod no REQ e na IU da integração.
+- README: tabela ou seção **dev** (como simular) vs **prod** (o que configurar depois).
+
+## Não fazer
+
+- Forçar Client ID, chave de API ou login social real em `dev` para cumprir uma IU.
+- Misturar validação real e fake no mesmo adaptador sem perfil explícito (`@Profile`, propriedade ou equivalente).
+
+OAuth Google, envio de e-mail e provedores de pagamento/mapas seguem este padrão salvo decisão explícita contrária da pessoa.
