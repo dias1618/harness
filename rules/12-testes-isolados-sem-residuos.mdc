@@ -1,0 +1,32 @@
+---
+description: Testes automatizados isolados — sem gravar lixo em dev, prod ou ambiente compartilhado
+alwaysApply: true
+---
+
+# Testes sem resíduos persistentes
+
+Testes que o harness escreve ou altera (**unitário, integração, `verify`, suíte CI**) **não podem** criar, alterar ou apagar dados em banco, fila, blob ou outro armazenamento **compartilhado** com `dev`, homologação ou produção — nem “só desta vez”. O padrão é **isolamento**; limpeza manual no fim do teste é último recurso e precisa ser **garantida** mesmo se o teste falhar.
+
+## Obrigatório
+
+- **Datasource e perfil de teste** distintos do que o README usa para subir o app no dia a dia (`application-test`, `test` profile, variáveis `TEST_*`, H2 em memória, Testcontainers só para testes, etc.).
+- **Fake ou mock** de repositório/porta quando o teste não exige persistência real.
+- Com persistência real no teste: **container ou banco efêmero** criado para a suíte, ou **transação com rollback** (`@Transactional` + `@Rollback`, equivalente na stack), ou **cleanup explícito** em `@AfterEach` / `@Sql` / fixtures que rodam em `finally` — de modo que falha no meio do teste não deixe registro.
+- Comando de validação da IU (`mvnw test`, `mvnw verify`, `npm test`, etc.) deve usar **só** esse ambiente isolado; não reutilizar URL, usuário ou schema do banco de desenvolvimento local.
+
+## Proibido
+
+- Teste apontando para o mesmo JDBC/connection string do **dev** descrito no README ou em `application-dev`.
+- `@SpringBootTest` (ou equivalente “sobe tudo”) sem perfil de teste e sem garantia de isolamento.
+- Criar usuários, pedidos ou seeds “de teste” no banco que a pessoa usa para desenvolver, **sem** remoção automática e verificável.
+- Desligar rollback, `@Commit`, ou “deixar para limpar depois” em teste automatizado.
+
+## Harness
+
+- **Tester:** todo teste que grava estado usa isolamento ou rollback/cleanup documentado no plano de testes; se o projeto ainda não tiver perfil de teste, o plano pede ao developer (nesta entrega) criar config mínima isolada — sem usar produção de código que escreva no dev.
+- **Developer:** não altera `application-dev` nem defaults para satisfazer teste; adiciona `src/test/resources` / perfil `test` / Testcontainers conforme a stack.
+- **Reviewer:** trata teste ou config que persiste em ambiente compartilhado como defeito **ALTO** (bloqueia). Sensor verde que poluiu dev não aprova.
+
+## README
+
+Se a suíte de testes exigir Docker, variável ou perfil novo, documente na seção de testes ou “Como colocar no ar” (dev vs teste automatizado), sem segredos reais.

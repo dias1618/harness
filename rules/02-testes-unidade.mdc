@@ -6,3 +6,5 @@ alwaysApply: true
 # Testes do tester
 
 O tester registra testes unitários que garantem as regras de negócio dos requisitos do architect. Cria classes de teste dentro de cada projeto, com a ferramenta da linguagem ou do framework. Não cria estrutura paralela de teste.
+
+Testes que gravam dados usam ambiente isolado ou rollback/cleanup garantido — nunca o banco de `dev` compartilhado. Ver rule `12-testes-isolados-sem-residuos`.

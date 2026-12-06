@@ -43,7 +43,7 @@ sim | não
 
 ## Funções por ciclo
 
-Cada bloco é uma **entrega revisável**: fatia vertical que a pessoa avalia no sistema em uma sessão (fluxo, tela ou API utilizável), não um cenário isolado de teste unitário. Vários critérios e vários testes podem — e em geral devem — viver no mesmo bloco.
+Cada bloco é uma **entrega revisável**: fatia vertical que a pessoa avalia no sistema em uma sessão (fluxo, tela ou API utilizável), não um cenário isolado de teste unitário. Vários critérios e vários testes podem — e em geral devem — viver no mesmo bloco. Com **front** no escopo, o bloco inclui backend **e** UI do mesmo fluxo no mesmo ciclo (rule `13-entrega-vertical-backend-front`); não planeje entrega revisável só de API para depois a tela.
 
 Cada bloco espelha um item da lista em `estado.md`. Um ciclo tester → developer cobre **todo** o bloco (todos os critérios). O portão humano é por bloco, não por teste.
 
@@ -68,7 +68,7 @@ Tamanho: prefira 1–2 blocos por IU; no máximo 3 salvo dependência forte entr
 
 ## Validação
 
-Preferir comandos one-shot (test, build). Servidor `dev`/`watch` só se não houver alternativa.
+Preferir comandos one-shot (test, build). Servidor `dev`/`watch` só se não houver alternativa. O comando de teste usa perfil/ambiente **isolado** — não o banco de `dev` do README (rule `12-testes-isolados-sem-residuos`).
 
 `servidor_persiste_ate_teste`: não | sim — se `sim`, comando mínimo para a pessoa no portão `AGUARDANDO_TESTE` (o agente não deixa processo órfão).
 

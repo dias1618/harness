@@ -28,7 +28,7 @@ Classifique antes de delegar. Na dúvida entre curto e completo, prove que falta
 Declare em `estado.md`: curto ou completo.
 
 - **Curto.** REQ e IU já cobrem a correção, sem regra nova e sem tela. Delegue só o developer ([03](workflows/03-implementar-tdd.md)). Depois da função, pare para a pessoa testar. Sem commit e sem pergunta de Git. Reviewer só se a pessoa pedir ou se a IU não tiver comando de validação, e só depois desse teste.
-- **Completo.** [00](workflows/00-orquestrador.md). Análise primeiro se houver dúvida. Com tela, [06](workflows/06-designer.md) antes do tester. Uma entrega revisável (bloco em **Funções por ciclo**) por vez; tester e developer do mesmo bloco seguem sem portão entre si. A revisão visual e o reviewer entram só depois da última entrega, quando a pessoa escolher Seguir.
+- **Completo.** [00](workflows/00-orquestrador.md). Análise primeiro se houver dúvida. Com tela, [06](workflows/06-designer.md) antes do tester. Uma entrega revisável (bloco em **Funções por ciclo**) por vez; tester e developer do mesmo bloco seguem sem portão entre si. Com front no escopo da IU, cada bloco é **vertical** (backend + tela do fluxo no mesmo ciclo; rule `13-entrega-vertical-backend-front`) — não fatiar API e UI em entregas separadas. A revisão visual e o reviewer entram só depois da última entrega, quando a pessoa escolher Seguir.
 
 Com `APROVADO` na IU, pare e abra o formulário da conversa nova (ver `00-conversa`).
 

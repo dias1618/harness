@@ -27,6 +27,8 @@ Decisão que vale para mais de uma unidade, ou que troca acoplamento por velocid
 
 Cada bloco em **Funções por ciclo** é o que a pessoa testa no portão: fatia vertical utilizável (fluxo, tela ou API), com vários critérios no mesmo bloco. Não fatie por cenário de teste unitário. Prefira 1–2 blocos por IU; no máximo 3 salvo dependência forte. O cartão do portão descreve o fluxo inteiro do bloco (`O que a pessoa abre e experimenta` na IU).
 
+Se a IU incluir **front** para a capacidade, o bloco une **backend e tela** do mesmo fluxo — nunca “só API” num portão e “só UI” no seguinte (rule `13-entrega-vertical-backend-front`). Bloco só de API vale quando REQ/IU dizem consumo exclusivo por integração externa ou infra sem UI.
+
 ## Requisito que o developer consegue atacar
 
 Separe funcional de não funcional. Não invente número.

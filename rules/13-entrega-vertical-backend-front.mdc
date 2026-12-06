@@ -1,0 +1,23 @@
+---
+description: Backend com front na mesma entrega revisável — sem bloco só de API
+alwaysApply: true
+---
+
+# Entrega vertical backend + front
+
+Quando a capacidade tiver **interface para pessoa** (web, mobile ou ambos no escopo da IU), a **entrega revisável** inclui **backend e tela no mesmo ciclo** tester → developer. O portão `AGUARDANDO_TESTE` espera fluxo utilizável na UI, não validação só por API, Postman ou Swagger.
+
+## Obrigatório
+
+- **Funções por ciclo:** não abrir bloco “só endpoint” para depois outro bloco “só tela” do mesmo fluxo ou feature.
+- **Developer:** no bloco da função atual, implementar API (ou caso de uso) **e** a(s) tela(s) que consomem, conforme IU e contrato visual.
+- **Architect:** fatiar por fluxo vertical; em `O que a pessoa abre e experimenta`, descrever a jornada na UI quando houver front.
+- **Reviewer:** bloco que deixou API pronta mas UI ausente ou fora do escopo do bloco, com front previsto na IU, é defeito **ALTO**.
+
+## Exceções
+
+- IU ou REQ explicitam **somente API** (integração B2B, webhook, consumidor externo sem app no projeto).
+- Infraestrutura compartilhada sem comportamento de negócio visível (migração, health, config) — sem tela obrigatória.
+- Dependência forte documentada na IU: pré-requisito técnico em bloco anterior **sem** portão de feature; o bloco da feature ainda une backend + UI.
+
+Harness: skill `harness` e ofícios architect/developer.

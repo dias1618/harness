@@ -6,6 +6,8 @@ Telas: `~/.cursor/skills/ui-produto-final/SKILL.md` — implementar shell e rota
 
 Com `função atual` em `estado.md`, o escopo é o bloco homônimo (entrega revisável): **todos** os critérios e testes novos desse bloco, até verde completo. Use `glob`/`grep` antes de abrir arquivos grandes.
 
+Se o bloco tiver **front** no escopo da IU, implemente **API/caso de uso e tela** no mesmo ciclo; não pare em `AGUARDANDO_TESTE` só com endpoint (rule `13-entrega-vertical-backend-front`).
+
 ## Clean code
 
 Dentro da unidade: nome claro, função pequena, poucos níveis, sem gambiarra para o teste passar. A menor mudança correta. Refatore depois do verde, sem mudar comportamento.
@@ -35,6 +37,10 @@ Use o que o repositório já usa, na versão que o manifesto fixa. Técnica nova
 ## Sensor e processos
 
 Prefira comandos **one-shot** na seção Validação (`test`, `build`, compilação). Evite `dev`, `watch` ou servidor que fique rodando depois do sensor, salvo `servidor_persiste_ate_teste: sim` na IU. Após o sensor, derrube o que tiver subido; se a IU exigir persistência até o teste da pessoa, registre em **Processos do ciclo** em `estado.md`.
+
+## Testes e banco
+
+O sensor (`mvnw verify`, `test`, etc.) **não pode** popular o banco de `dev`. Use perfil e `src/test/resources` isolados; fake/adaptador em memória quando couber. Não “conserte” teste apontando `application-dev` para o mesmo datasource do README. Rule `12-testes-isolados-sem-residuos`.
 
 ## Alterado no estado
 

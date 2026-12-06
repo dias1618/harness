@@ -22,7 +22,7 @@ Testes unitários de **todos** os critérios do bloco da entrega atual, em class
 
 ## 4. Executar
 
-Rode o comando da IU.
+Rode o comando da IU. Antes, confira que a suíte não usa datasource, fila ou storage de `dev` compartilhado (rule `12-testes-isolados-sem-residuos`). Se só existir perfil dev, status `BLOQUEADO` até haver config de teste isolada — não RED que polui o banco.
 
 - Falha pelo motivo esperado nos testes **novos** da entrega atual (comportamento ainda ausente): status `RED` e `LIBERAR_DESENVOLVEDOR`. Testes de entregas anteriores podem passar.
 - Falha de compilação ou setup: `BLOQUEADO`. Não entregue RED inválido.

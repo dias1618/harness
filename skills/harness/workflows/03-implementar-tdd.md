@@ -14,7 +14,7 @@ Leia `estado.md` e o bloco da **função atual** em **Funções por ciclo** na I
 
 ## 2. GREEN e REFACTOR
 
-A solução mais simples que cumpre **todos** os critérios do bloco e faz passar **todos** os testes novos da entrega atual. Depois, clareza sem mudar comportamento. Não antecipe a próxima entrega. Não pare em `AGUARDANDO_TESTE` com critério do bloco ou teste novo ainda falhando.
+A solução mais simples que cumpre **todos** os critérios do bloco e faz passar **todos** os testes novos da entrega atual. Depois, clareza sem mudar comportamento. Não antecipe a próxima entrega. Não pare em `AGUARDANDO_TESTE` com critério do bloco ou teste novo ainda falhando. Com front no escopo do bloco, inclua a UI do fluxo no mesmo ciclo (rule `13-entrega-vertical-backend-front`).
 
 Proibido editar teste do tester, ampliar escopo ou mudar arquitetura fora da IU. Se precisar, pare em `BLOQUEADO`. Não commite e não faça ação de Git. O ciclo também não, e não pergunta.
 

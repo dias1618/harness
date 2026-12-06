@@ -1,0 +1,24 @@
+---
+description: Um schema PostgreSQL por banco; sem schema por bounded context salvo pedido explícito
+alwaysApply: true
+---
+
+# Banco — um schema por instância
+
+Em monólito com um PostgreSQL por loja ou por app, **não** separamos bounded contexts com **schemas PostgreSQL distintos** (um schema por módulo).
+
+## Padrão
+
+- Tabelas no schema padrão (`public`), ou em **um único** schema nomeado acordado no projeto.
+- Isolamento entre módulos fica em **pacotes**, portas e testes de arquitetura — não em catálogo SQL por contexto.
+- Referência entre módulos por identificador, sem FK entre agregados de contextos diferentes, quando isso acoplar ciclos de vida (alinha ao ADR/local do projeto).
+
+## Quando separar de verdade
+
+- **Serviço ou banco separado** só se a pessoa pedir explicitamente, ou se o agente apresentar **argumentos explícitos** (custo, operação, escala, compliance) e a pessoa decidir antes da modelagem.
+- Não propor “schema por módulo” como default nem como consequência automática de DDD.
+
+## README e migrações
+
+- Documentar um único schema; migrações Flyway (ou equivalente) não criam schemas por módulo.
+- SQL em adaptadores JDBC: tabelas sem qualificador de schema desnecessário, salvo o schema único do projeto.

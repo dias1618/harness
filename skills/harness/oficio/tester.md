@@ -20,6 +20,15 @@ Classe de teste unitário dentro do projeto, com a ferramenta que a linguagem ou
 - Mock só para gateway externo que o projeto não controla.
 - Não mockar o domínio.
 
+## Persistência e isolamento
+
+Testes automatizados **não deixam lixo** em banco, fila ou storage que a pessoa usa em `dev`. A rule global `12-testes-isolados-sem-residuos` vale sempre.
+
+- Prefira fake de repositório ou perfil `test` com banco efêmero (H2, Testcontainers só da suíte).
+- Se o teste precisar gravar de verdade: transação com rollback, ou cleanup que rode mesmo quando o teste falha — nunca “usuário teste” acumulado no PostgreSQL do README.
+- Ao rodar o comando da IU, confira que não aponta para `application-dev` nem para a URL do dia a dia.
+- Se o projeto não tiver config de teste isolada, registre isso no plano como pré-requisito da entrega (developer cria `src/test/resources` / perfil `test`); não escreva teste que suje o dev.
+
 ## Cobertura
 
 Cubra a regra importante e o limite dela, não a linha. Caso negativo e fronteira entram nessa regra. Diga no plano o que ficou de fora de propósito.

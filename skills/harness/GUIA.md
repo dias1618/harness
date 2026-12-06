@@ -55,6 +55,8 @@ Completo: regra nova, unidade nova ou comportamento ainda sem contrato.
 
 Em dúvida entre analisar e implementar, a análise vem primeiro. Uma unidade por vez. Uma **entrega revisável** por ciclo (vários critérios e testes no mesmo bloco; portão só depois do developer). Evite fatiar por cenário de teste — isso gera revisões pequenas demais. Evite também implementar a IU inteira sem portão — a pessoa precisa testar antes da próxima fatia grande.
 
+Quando a função tiver **front** (web ou mobile no projeto), não feche entrega só com API: backend e tela do mesmo fluxo entram no **mesmo** bloco e no mesmo teste no portão (rule `13-entrega-vertical-backend-front`). Exceção: IU que declara consumo só por API externa ou infra sem UI.
+
 ## Status
 
 | Status | Significado | Quem segue |
