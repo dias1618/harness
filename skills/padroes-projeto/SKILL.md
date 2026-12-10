@@ -21,8 +21,8 @@ Decisões **padrão** em todo monorepo novo, salvo a pessoa contradizer na conve
 
 - **Simplificação:** níveis completo / padrão / mínimo na IU; ADR de uma linha se enxugar camadas (§0).
 - **Banco:** schema único; leitura por DTO → **view no mesmo banco** → réplica CQRS, nesta ordem; 3FN na escrita; prefixos com CHECK; usuários admin (DDL/migração), app DML, consulta SELECT.
-- **Domínio:** rico; entity ≠ agregado; **mapper manual nas bordas que importam**; DTO trivial sem gerador nas bordas de domínio.
-- **Aplicação:** use case orquestra, transação por caso de uso; DomainService só quando necessário.
+- **Domínio:** rico; entity ≠ agregado; validação de campos/invariantes na entidade, comando ou `domain.validacao` (rule `18-dominio-rico-validacao`); **mapper manual nas bordas que importam**; DTO trivial sem gerador nas bordas de domínio; sem setters em tipos de `domain`.
+- **Aplicação:** **um use case por ação do usuário**, classe nomeada pela ação, método público único **`execute`** (rule global `19-use-case-uma-acao-execute`); orquestra e transação por caso de uso; DomainService só quando necessário; **injeta a porta que usa** (sem `instanceof` — rule `16-portas-injecao-direta`). Sem fachada CRUD multi-método.
 - **Ops:** métricas de negócio sem alta cardinalidade nos labels.
 - **API:** payload mínimo; paginação padrão; whitelist em PATCH.
 - **UI:** web menu lateral; **mobile drawer ou barra inferior** — mesma árvore, ergonomia de toque; ≤3 cores de marca + semânticas.

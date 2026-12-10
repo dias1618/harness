@@ -1,0 +1,33 @@
+---
+description: Casos de uso injetam e chamam a porta (interface) necessária — sem instanceof nem exceção de “implementação ausente” em runtime
+alwaysApply: true
+---
+
+# Portas com injeção direta
+
+Na camada de aplicação (`use case`, serviço de orquestração), cada operação de domínio que precisa de persistência ou integração usa o **tipo da porta** no construtor (ou no ponto de injeção da stack), não um tipo mais genérico com descoberta em runtime.
+
+## Proibido
+
+- Injetar `RepositorioGeral` (ou equivalente amplo) e depois `if (repo instanceof PortaEspecifica p)`.
+- Lançar `IllegalStateException` (ou similar) com mensagem do tipo “porta X ausente” — isso simula teste de wiring no código de produção.
+- Métodos privados intermediários só para fazer `instanceof` e delegar.
+
+## Obrigatório
+
+- O caso de uso declara a dependência como **a interface que usa**: `EmailGerencialAtualizacao`, `EmailGerencialInclusao`, `InstituicaoRepository` com o método já na interface, gateway de integração, etc.
+- Chamada **direta** ao método da porta após validação de negócio.
+- A existência de uma implementação concreta (adaptador, bean CDI, módulo de configuração) é responsabilidade do **desenvolvedor e do container**, não de ramo condicional no use case.
+- Portas segregadas (interface pequena além do repositório “leitura”) são tipos de injeção válidos e preferidos quando a operação é específica de um fluxo.
+
+## Testes
+
+- Dublês passam no construtor como **a mesma interface** que a produção injeta (`implements` + `@Override` público).
+- Não é papel do use case tolerar dublê incompleto; é papel do teste fornecer implementação do contrato.
+
+## Harness
+
+- **Developer:** ao criar caso de uso novo, defina a porta no construtor antes do adaptador; não deixe `instanceof` “temporário”.
+- **Reviewer:** `instanceof` em use case para escolher porta ou operação de persistência é defeito **ALTO** (bloqueia), exceto polimorfismo legítimo de **domínio** (não de wiring de infraestrutura).
+
+Relacionado: rule `15-producao-nao-acomoda-teste`, rule `03-codigo-real`.

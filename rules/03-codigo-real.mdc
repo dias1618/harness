@@ -6,3 +6,5 @@ alwaysApply: false
 # Código real por função
 
 A função pequena entregue para teste é código final. A produção avança uma parte por vez, como um desenvolvedor real, e essa parte já é código real: teste de segurança, banco quando a função precisar, endpoint e Swagger completos. Teste verde não autoriza fake só para o teste passar.
+
+Não dobre a produção para o dublê (reflexão, descoberta de método na classe concreta, ramos só de teste). Ajuste a porta e o teste. Ver rule `15-producao-nao-acomoda-teste` e rule `16-portas-injecao-direta` (injeta a interface, sem `instanceof` de porta).

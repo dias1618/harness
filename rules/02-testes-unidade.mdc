@@ -8,3 +8,5 @@ alwaysApply: false
 O tester registra testes unitários que garantem as regras de negócio dos requisitos do architect. Cria classes de teste dentro de cada projeto, com a ferramenta da linguagem ou do framework. Não cria estrutura paralela de teste.
 
 Testes que gravam dados usam ambiente isolado ou rollback/cleanup garantido — nunca o banco de `dev` compartilhado. Ver rule `12-testes-isolados-sem-residuos`.
+
+Dublês implementam as mesmas interfaces que a produção injeta; não force a produção a invocar métodos fora do contrato nem a fazer `instanceof` de porta. Ver rules `15-producao-nao-acomoda-teste` e `16-portas-injecao-direta`.

@@ -1,0 +1,26 @@
+---
+description: Domínio rico — invariantes na construção; restaurar só para dados já persistidos; sem validação pós-hoc em domain.validacao
+alwaysApply: true
+---
+
+# Domínio rico na construção
+
+Tipos de domínio (`record` de entidade, comando, valor) **não** aceitam entrada inconsistente: a validação ocorre **no construtor** (ou construtor adicional que delega ao canônico após exigir invariantes).
+
+## Padrão no código
+
+- **Entrada de usuário / gravação:** `new Entidade(CatalogoMensagens catalogo, …camposBrutos…)` — apara, acumula alertas e lança `AlertaException` antes de existir instância válida.
+- **Leitura de banco / composição interna / teste de persistência:** `Entidade.restaurar(…)` — sem revalidar regras de formulário; dados já confiáveis na borda.
+- **Não** usar métodos `validar*`, `paraGravacao` ou pacote `domain.validacao` como segunda etapa após objeto criado. `ValidacaoPaginaWeb` e similares ficam como **regra pura** (boolean); quem lança alerta é a entidade/comando na construção.
+- Apoio de mensagens repetido no **mesmo pacote** `domain.entity` (ex. `ExigenciasFormulario`, `CamposInstituicaoComando`), não como camada de validação separada.
+
+## Use case
+
+- Orquestra: monta domínio pelo construtor com catálogo, duplicidade na porta, persiste.
+- `salvar(SalvarInstituicaoComando rascunho)` pode chamar `exigirComando` → `new SalvarInstituicaoComando(catalogo, true, rascunho)`; testes podem sobrescrever `exigirComando` para isolar RN.
+
+## Harness
+
+- **Reviewer:** factory `validarDepois` ou validação só no use case sem construtor exigente é **ALTO** no escopo de CRUD simples.
+
+Relacionado: skill `padroes-projeto` (domínio rico).

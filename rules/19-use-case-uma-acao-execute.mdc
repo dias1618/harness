@@ -1,0 +1,27 @@
+---
+description: Um use case por ação do usuário; nome da classe = ação; método público único execute (Command)
+alwaysApply: true
+---
+
+# Use case: uma ação, método execute
+
+## Regra
+
+- **Um** tipo `*UseCase` / `*UseCaseImpl` por **intenção do usuário** (consultar lista, obter ficha, salvar, aprovar, gerar PDF da lista, etc.).
+- O **nome da classe** descreve a ação (`ConsultarCadastroUseCase`, `AprovarCadastroUseCase`), não o agregado genérico (`InstituicaoUseCase`, `ObjetoCertificacaoUseCase`).
+- A interface expõe **um único** método público de negócio: **`execute`**, com parâmetros necessários (ou um comando/record de entrada quando forem muitos).
+- **Proibido** interface com vários verbos (`consultar`, `obter`, `excluir` no mesmo tipo). **Proibido** fachada que só delega a outros use cases — o controller injeta cada use case.
+- Use case **composto** só como orquestrador interno injetado por outro use case (ex.: e-mail após aprovação), não como porta REST com várias ações.
+
+## Pacote e camadas
+
+- `org.mapa.application.usecase` — orquestração, transação, portas.
+- Domínio rico na entidade/comando; use case não valida campo a campo (rule `18-dominio-rico-validacao`).
+
+## Harness
+
+- **Architect / reviewer:** mais de um método público de negócio na interface do use case = **ALTO** no escopo da IU.
+- **Tester:** contrato do use case é `execute(...)`; testes de RED podem refletir assinatura via reflexão em `execute`.
+- **Migração legado:** fachadas CRUD (`*UseCase` com 4+ métodos) devem ser removidas ou fatiadas; ver inventário em `.cursor/decisoes/` do projeto.
+
+Relacionado: skill `padroes-projeto` (camada de aplicação).

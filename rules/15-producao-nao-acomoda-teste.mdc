@@ -1,0 +1,27 @@
+---
+description: Proíbe código de produção contornado ou escrito só para acomodar dublês de teste — portas explícitas e testes que implementam contrato
+alwaysApply: true
+---
+
+# Produção não acomoda teste
+
+Código em `src/main` (ou equivalente de produção) **não** recebe atalhos, ramos ou mecanismos criados **só** para o teste passar. Quando o dublê não expõe uma operação, corrige-se o **teste ou a porta**, não a produção.
+
+## Proibido em produção
+
+- Invocar métodos por **reflexão** (`getDeclaredMethod`, `setAccessible`, `invoke`) para alcançar operações que não estão no contrato tipado (interface/porta, API pública do módulo).
+- Ramificações do tipo “se não for a interface X, descobre o método na classe concreta” ou `instanceof` + `IllegalStateException` simulando teste de implementação ausente.
+- Hooks, flags ou visibilidade reduzida na produção pensados apenas para o dublê observar estado.
+
+## Obrigatório
+
+- Operações de domínio usadas por casos de uso devem estar declaradas na **porta** (interface de repositório, porta segregada, contrato de serviço). O caso de uso **injeta e chama** essa porta diretamente; a existência da implementação é garantida por CDI/configuração, não por `instanceof` em runtime.
+- **Dublês de teste** implementam o mesmo contrato (`implements` / `@Override` público), inclusive portas segregadas (`EmailGerencialInclusao`, `EmailGerencialAtualizacao`, etc.).
+- Reflexão **só** em `src/test` permanece permitida para RED tardio (classe ainda ausente), inspeção de assinatura ou instanciação — não como substituto de contrato na produção.
+
+## Harness
+
+- **Developer:** ao remover reflexão da produção, atualize dublês e a interface; não reintroduza fallback por reflexão.
+- **Reviewer:** reflexão ou descoberta dinâmica em `src/main` para contornar dublê é defeito **ALTO** (bloqueia), salvo integração de framework documentada e inevitável (ex.: serialização), nunca para porta de persistência própria do projeto.
+
+Relacionado: rule `03-codigo-real`, rule `02-testes-unidade`, rule `16-portas-injecao-direta`.

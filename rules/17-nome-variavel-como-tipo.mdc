@@ -1,0 +1,33 @@
+---
+description: Nome de variável, parâmetro e campo próximo ao nome da classe do tipo — camelCase do tipo, salvo colisão ou clareza de negócio
+alwaysApply: true
+---
+
+# Nome da variável alinhado ao tipo
+
+Em Java, TypeScript e stacks similares do projeto, o identificador de **campo**, **parâmetro** e **variável local** que guarda uma instância deve ser o **camelCase do nome da classe** (ou do tipo alias/interface), o mais fiel possível.
+
+## Padrão
+
+| Tipo | Nome preferido |
+|------|----------------|
+| `EmailGerencialAtualizacao` | `emailGerencialAtualizacao` |
+| `CatalogoMensagens` | `catalogoMensagens` |
+| `InstituicaoRepository` | `instituicaoRepository` |
+
+Genéricos: `List<EmailGerencial>` → `emailGerenciais` ou `listaEmailGerencial` só se o plural natural do domínio for mais claro; prefira ainda derivar do nome do tipo (`emailGerencialList` é último recurso).
+
+## Exceções (use nome específico)
+
+1. **Duas ou mais variáveis do mesmo tipo** no mesmo escopo (método, classe): qualifique (`emailGerencialAtualizacaoOrigem`, `emailGerencialAtualizacaoDestino`, `instituicaoRepositoryLeitura`, `instituicaoRepositoryGravacao`).
+2. **Papel de negócio** mais legível que o nome cru do tipo, sem ambiguidade: por exemplo duas `String` onde `cpf` e `cnpj` valem mais que `string1` / `string2` — mas para **dependências injetadas e portas**, mantenha o nome do tipo salvo colisão.
+
+## Evitar
+
+- Abreviar o papel da dependência quando o tipo já diz o papel (`atualizacao` para `EmailGerencialAtualizacao`, `repo` para `InstituicaoRepository`, `catalogo` para `CatalogoMensagens`) — salvo escopo muito curto e sem conflito, e mesmo assim o padrão global é o nome do tipo.
+- Nomes genéricos (`service`, `handler`, `adapter`) para campos de classe quando o tipo concreto está declarado na assinatura.
+
+## Harness
+
+- **Developer:** ao injetar porta ou serviço, nomeie campo e parâmetro do construtor igual (camelCase do tipo).
+- **Reviewer:** abreviação sistemática de dependência tipada no escopo da IU é **BAIXO** se prejudicar leitura; em diff novo de use case, alinhe ao padrão.
