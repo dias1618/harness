@@ -54,18 +54,20 @@ plans/
 plans/**
 projects/
 projects/**
-commands/
-commands/**
 subagents/
 subagents/**
 
 !.gitignore
+!README.md
+!AGENTS.md
 !rules/
 !rules/**
 !skills/
 !skills/**
 !agents/
 !agents/**
+!commands/
+!commands/**
 !hooks.json
 !hooks/
 !hooks/**

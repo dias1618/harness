@@ -1,5 +1,5 @@
 ---
-description: Cartão curto, três camadas e pergunta explícita antes de criar rule ou skill
+description: Cartão curto, três camadas, portões e pergunta rule/skill — detalhes em skills/harness/SKILL.md
 alwaysApply: true
 ---
 
@@ -9,13 +9,13 @@ Fale com o humano em português.
 
 ## Três camadas
 
-- Essencial: o cartão no chat e `.cursor/memoria/estado.md` do projeto aberto.
+- Essencial: cartão no chat e `.cursor/memoria/estado.md` do **projeto aberto**.
 - Negócio: `.cursor/requisitos/` desse projeto.
 - Técnico: `.cursor/tecnico/` e `.cursor/decisoes/` desse projeto.
 
-Não cole relatório, lista de arquivos, ADR ou catálogo de regras no chat. Não grave REQ, estado, ADR, contrato de UI nem contexto de produto em `~/.cursor` nem na store pessoal.
+Não cole relatório longo, lista de arquivos nem catálogo de rules no chat. Não grave REQ, estado, ADR nem contexto de produto em `~/.cursor`.
 
-Fora de um portão, responda curto. Com sessão harness ligada nesta conversa (já houve `#harness` e a sessão não foi cancelada nem encerrada), continue a etapa **sem** repetir a tag: fase que passou só atualiza `estado.md` e segue. Sem sessão ligada, pedido sem `#harness` fica fora do ciclo. O fim de uma entrega revisável (bloco em Funções por ciclo) é portão: pare para a pessoa testar o fluxo completo desse bloco no sistema. Sem commit e sem pergunta de Git. Aí `Preciso de você` é esse teste, não `nenhuma`. O chat recebe o cartão no portão ou quando pedirem o status; em `AGUARDANDO_TESTE`, logo após o cartão de quatro linhas, também a sugestão de commit (título e descrição) gravada em `estado.md`:
+## Cartão (portão ou status)
 
 ```text
 Feito: [uma frase]
@@ -24,24 +24,10 @@ Próximo: [papel ou sua resposta]
 Resto: [um caminho]
 ```
 
-`Preciso de você: nenhuma` não abre formulário e o ciclo segue. Pedido de status sem decisão pendente mostra só o cartão.
+Fora do portão, responda curto. Com harness ativo (`01-gatilhos-harness`) e sem `CANCELADO` no `estado.md`, siga a fase e atualize o estado. `Preciso de você: nenhuma` não abre formulário. Em `AGUARDANDO_TESTE`, após o cartão, mostre sugestão de commit de `estado.md`. Sem commit e sem pergunta de Git pelo agente.
 
-Quando a parada espera resposta, o agente do chat abre o formulário AskQuestion no mesmo turno. Cada `prompt` é autocontido, nesta ordem: o texto de **Alterado nesta rodada** de `estado.md` (**Último cartão**), colado **sem rótulo** (1 a 2 frases simples; se vazio, reescreva `Feito:` em uma frase, sem inflar); linha **Preciso de você:** com a instrução do cartão (ou do item em Perguntas abertas); depois a pergunta e as opções. Ao gravar o resumo: linguagem de produto, não manual técnico — sem rotas, HTTP, títulos de página, fluxo de salvar/sucesso nem validações óbvias; tom em [templates/estado.md](../skills/harness/templates/estado.md) do harness quando existir. O resumo fica só no formulário, não no chat. Não repita só as opções na mensagem do chat; o cartão no chat continua com quatro linhas. Até três perguntas, a mais bloqueante primeiro, e só se forem independentes. Papel não abre formulário: grava o resumo no campo **Alterado nesta rodada** e a pergunta no estado e devolve o cartão.
+Portões, formulário AskQuestion, ordem dos prompts e sessão após `APROVADO`: **`~/.cursor/skills/harness/SKILL.md`** e `templates/estado.md`.
 
-## Sessão
+## Pergunta rule ou skill
 
-Com `APROVADO` na IU, o cartão fecha a unidade e o formulário oferece encerrar esta conversa ou continuar nela sem abrir a próxima unidade. **Encerrar** desliga o harness neste chat; da próxima vez use `#harness` de novo (ou abra conversa nova com `#harness` e `estado.md`). **Continuar** mantém a sessão ligada sem repetir a tag. Não arraste histórico de IUs já fechadas.
-
-## Pergunta para rule ou skill
-
-Vale com ou sem `#harness`. Uma vez por correção ou decisão de como trabalhar, depois de gravar fato de produto em `.cursor/requisitos/` quando for o caso. Não dispare para preencher requisito de tela, dado ou comportamento do app. Não repita se `estado.md` já registrou a resposta daquela decisão.
-
-Abra o formulário com o resumo do turno em linguagem simples (sem rótulo; 1 a 2 frases) e em seguida a pergunta "Isto que você acabou de decidir pode virar artefato permanente?", sem numerá-las no chat:
-
-- Rule só neste projeto — .cursor/rules/
-- Rule em todos os projetos — ~/.cursor/rules/
-- Skill só neste projeto — .cursor/skills/
-- Skill em todos os projetos — ~/.cursor/skills/
-- Não
-
-Campo livre não cria arquivo. Com uma das quatro primeiras, grave só o que a pessoa disse, no caminho da opção, e registre em `estado.md` o texto da opção. Rule global fica curta. Se a skill mudar papel ou status do harness, atualize `~/.cursor/skills/harness/GUIA.md` na mesma edição.
+Uma vez por decisão de como trabalhar (não para inventar requisito de produto). Formulário com as cinco opções (rule/skill projeto ou global, ou Não). Campo livre não cria arquivo. Se mudar skill de harness, atualize `GUIA.md` na mesma edição.

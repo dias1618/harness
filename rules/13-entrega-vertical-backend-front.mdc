@@ -1,6 +1,6 @@
 ---
-description: Backend com front na mesma entrega revisável — sem bloco só de API
-alwaysApply: true
+description: Use no harness com front no escopo — mesma entrega revisável une backend e tela do fluxo
+alwaysApply: false
 ---
 
 # Entrega vertical backend + front

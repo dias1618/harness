@@ -1,6 +1,6 @@
 ---
-description: Encerra instâncias e servidores a cada parada do harness
-alwaysApply: true
+description: Use em portão do harness — encerrar servidores e processos que o agente abriu no ciclo
+alwaysApply: false
 ---
 
 # Fechar servidores a cada ciclo

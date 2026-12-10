@@ -6,7 +6,7 @@ Antes de publicar, leia `~/.cursor/skills/harness/oficio/architect.md` por intei
 
 ## 1. Contexto mínimo
 
-1. `.cursor/context/projeto.md`
+1. `.cursor/context/projeto.md` — se ausente, copie `~/.cursor/skills/harness/templates/bootstrap/.cursor/` para a raiz do app e preencha `context/projeto.md` antes de REQ.
 2. ADRs citados
 3. REQ ou IU se for continuação
 

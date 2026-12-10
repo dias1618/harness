@@ -68,6 +68,8 @@ Tamanho: prefira 1–2 blocos por IU; no máximo 3 salvo dependência forte entr
 
 ## Validação
 
+Orientação por tema (segurança, arquitetura, performance, UI): skill `validacao-sensores` em `~/.cursor/skills/`. Listar **só sensores deste bloco**; escopo estreito para evitar falso positivo e lentidão.
+
 Preferir comandos one-shot (test, build). Servidor `dev`/`watch` só se não houver alternativa. O comando de teste usa perfil/ambiente **isolado** — não o banco de `dev` do README (rule `12-testes-isolados-sem-residuos`).
 
 `servidor_persiste_ate_teste`: não | sim — se `sim`, comando mínimo para a pessoa no portão `AGUARDANDO_TESTE` (o agente não deixa processo órfão).

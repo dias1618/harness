@@ -6,6 +6,17 @@
         "command": "python3 ./hooks/bloquear-destrutivo.py",
         "failClosed": true
       }
+    ],
+    "beforeReadFile": [
+      {
+        "command": "python3 ./hooks/bloquear-leitura-sensivel.py",
+        "failClosed": true
+      }
+    ],
+    "afterFileEdit": [
+      {
+        "command": "python3 ./hooks/auditar-artefato.py"
+      }
     ]
   }
 }

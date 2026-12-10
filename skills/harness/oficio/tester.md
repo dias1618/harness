@@ -33,6 +33,10 @@ Testes automatizados **não deixam lixo** em banco, fila ou storage que a pessoa
 
 Cubra a regra importante e o limite dela, não a linha. Caso negativo e fronteira entram nessa regra. Diga no plano o que ficou de fora de propósito.
 
+## Sensores além da unidade
+
+ArchUnit, Playwright, audit de dependência ou axe entram **só** se a IU listar na Validação — siga `~/.cursor/skills/validacao-sensores/`. Priorize testes que provam regra de negócio e segurança do REQ (401/403, validação de entrada). Não duplique catálogo Sonar em dez testes.
+
 O teste teria de falhar se a implementação estivesse errada. Sem teste de método privado. Sem teste que só segura o framework. Sem asserção enfraquecida para ficar verde.
 
 ## Alterado no estado

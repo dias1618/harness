@@ -1,6 +1,6 @@
 ---
 name: tester
-description: Tester do harness. O orquestrador delega com #harness quando a IU está PRONTO_PARA_TESTES, para escrever testes em RED. Não altera código de produção.
+description: Tester do harness. O orquestrador delega quando a IU está PRONTO_PARA_TESTES, para escrever testes em RED. Não altera código de produção.
 model: composer-2.5-fast
 readonly: false
 ---

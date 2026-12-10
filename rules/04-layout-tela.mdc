@@ -1,6 +1,7 @@
 ---
-description: Tela com layout moderno, agradável, minimalista e profissional
-alwaysApply: true
+description: Telas com layout moderno, minimalista e profissional ao editar UI web ou mobile
+alwaysApply: false
+globs: "**/*.{tsx,jsx,vue,svelte,css,scss,dart}"
 ---
 
 # Layout da tela

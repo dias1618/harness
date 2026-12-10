@@ -6,9 +6,9 @@ Texto para consulta. O passo a passo que os agentes seguem está nos workflows d
 
 ## O que liga o ciclo
 
-Em cada **conversa**, `#harness` só precisa aparecer na **primeira vez** que você liga o harness global nesse chat (ou na primeira mensagem de uma conversa **nova** se for retomar pelo `estado.md`). Depois disso a sessão fica ligada no mesmo chat: você responde portões, pede status ou diz Seguir **sem** repetir a tag.
+O harness global fica **sempre ativo**. Você não precisa digitar `#harness`; portões, status e Seguir funcionam em qualquer conversa com o projeto do app aberto.
 
-A sessão desliga com cancelamento explícito (`CANCELADO`), ou se você **encerrar** a conversa após `APROVADO` na unidade. Se escolher **continuar** na mesma conversa, a sessão segue ligada. Pedido em conversa sem sessão ligada e sem `#harness` segue fora desta máquina de estados.
+A **pausa** do ciclo da IU atual só ocorre com cancelamento explícito (`CANCELADO` no `estado.md` do projeto). Encerrar a conversa após `APROVADO` não desliga o harness — em chat novo, retome pelo `estado.md` ou pela próxima unidade. `#harness` continua como atalho legado, sem efeito extra.
 
 Na raiz do projeto, o harness cria o `README.md` quando o arquivo não existe. Se existe, mantém o informe geral, as tecnologias, as principais bibliotecas e como colocar o projeto no ar. Senha e segredo ficam de fora.
 
@@ -97,7 +97,7 @@ RAM sobe de dois jeitos: processos que o agente deixa no sistema (Node, Java, Fl
 
 | Momento | Ação sua |
 |---------|----------|
-| `APROVADO` na IU | Prefira **Encerrar esta conversa**; retome com `#harness` e `estado.md` |
+| `APROVADO` na IU | Prefira **Encerrar esta conversa**; retome em chat novo pelo `estado.md` ou próxima IU |
 | Conversa longa fora do ciclo | Chat novo; não arrastar IUs já fechadas |
 | Projetos grandes | `.cursorignore` em `node_modules/`, `dist/`, `.next/` e artefatos de build |
 | MCP que o ciclo não usa | Desligar em Customize → MCPs |
@@ -112,6 +112,8 @@ Processo desta máquina, igual para todos os projetos:
 
 - `~/.cursor/rules/` — ordens curtas
 - `~/.cursor/skills/harness/` — este guia, workflows e modelos em branco
+- `~/.cursor/skills/validacao-sensores/` — orientação a ferramentas (segurança, arquitetura, UI/UX, performance) na § Validação da IU
+- `~/.cursor/skills/padroes-projeto/` — decisões técnicas e de UX padrão da pessoa (banco, domínio, API, monorepo); extensível em `referencia-decisoes.md`
 - `~/.cursor/agents/` — os cinco papéis
 - `~/.cursor/hooks.json` e `~/.cursor/hooks/` — bloqueio de comando destrutivo
 
@@ -138,8 +140,8 @@ Controle novo no harness só entra depois de uma falha real e de um sim nessa pe
 
 A pasta inteira pode ser um repositório. O bloco manual no final de `~/.cursor/.gitignore` é o que decide, e pasta nova só entra se esse bloco for editado à mão.
 
-Entra no Git: `.gitignore`, `rules/`, `skills/`, `agents/`, `hooks.json` e `hooks/`.
+Entra no Git: `.gitignore`, `README.md`, `AGENTS.md`, `rules/`, `skills/`, `agents/`, `commands/`, `hooks.json` e `hooks/`.
 
-Fica de fora: `skills-cursor/`, `plugins/`, `plans/`, `projects/`, `commands/` e `subagents/`.
+Fica de fora: `skills-cursor/`, `plugins/`, `plans/`, `projects/` e `subagents/`.
 
 O commit fica com você. Quando uma entrega vai para teste (`AGUARDANDO_TESTE`), o harness sugere título e descrição de commit com base no que foi implementado — você copia e commita por fora, se quiser.

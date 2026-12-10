@@ -1,6 +1,7 @@
 ---
-description: Toda tela já usa layout, rotas e UX de produto final
-alwaysApply: true
+description: Telas com shell, rotas e UX de produto final — não protótipo descartável
+alwaysApply: false
+globs: "**/*.{tsx,jsx,vue,svelte,dart}"
 ---
 
 # UI de produto final

@@ -1,6 +1,7 @@
 ---
-description: Toda mudança que afete subida do sistema exige README na raiz atualizado (como colocar no ar)
-alwaysApply: true
+description: Ao alterar como o sistema sobe ou roda, atualizar README (como colocar no ar, variáveis, ordem de subida)
+alwaysApply: false
+globs: "README.md"
 ---
 
 # README e subida do sistema

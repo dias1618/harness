@@ -1,20 +1,20 @@
 ---
-description: #harness abre o ciclo; detalhes em skills/harness/SKILL.md
+description: Harness sempre ativo no projeto; leia skills/harness/SKILL.md a cada turno de implementação (#harness legado)
 alwaysApply: true
 ---
 
 # Gatilho
 
-Na **conversa**, `#harness` só é obrigatório na **primeira ativação** do harness global (ou na retomada em **conversa nova** com `estado.md`). Depois disso a sessão fica ligada neste chat até cancelamento, encerramento após `APROVADO`, ou conversa nova.
+O harness global está **sempre ligado**. Não é necessário `#harness` em nenhuma mensagem; a tag continua válida só como atalho explícito, sem efeito extra.
 
-Enquanto a sessão estiver ligada, mensagens seguintes **não** precisam da tag: o agente segue `estado.md`, delega os papéis e respeita portões.
+Em **todo turno**, com o workspace de um **projeto de produto** aberto, leia e siga `~/.cursor/skills/harness/SKILL.md` e o workflow da fase. Delegue papéis, respeite portões e `estado.md` quando existirem.
 
-Fora de sessão ligada, só `#harness` abre o ciclo; pedido sem a tag não delega architect, tester, developer, reviewer nem designer.
+Com a raiz do workspace em `~/.cursor`, não crie requisito nem memória de produto aqui — abra o repositório do app.
 
-Cancelamento explícito grava `CANCELADO` em `.cursor/memoria/estado.md` e desliga a sessão nesta conversa.
+**Pausa** só com `CANCELADO` em `.cursor/memoria/estado.md` do projeto (cancelamento explícito da IU). Fora disso, pedidos de implementação, correção, status e portões seguem o ciclo sem gatilho manual.
 
 Se o projeto tiver `.cursor/workflows/00-orquestrador-harness.md`, siga esse arquivo. Não o substitua.
 
-Sem orquestrador local, leia `~/.cursor/skills/harness/SKILL.md` e só o workflow da fase corrente. Cartão, portões e caminho curto ou completo estão na skill e em `00-conversa`. O pai delega e não edita código de produção nem testes de feature.
+Sem orquestrador local: cartão, portões e caminho curto ou completo estão na skill e em `00-conversa`. O agente do chat orquestra e não edita código de produção nem testes de feature.
 
-Em dúvida entre analisar e implementar, análise primeiro. Uma IU por conversa ativa, salvo retomada pelo `estado.md`. Não pule RED no caminho completo.
+Em dúvida entre analisar e implementar, análise primeiro. Uma IU por conversa ativa, salvo retomada por `estado.md`. Não pule RED no caminho completo.

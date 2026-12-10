@@ -1,6 +1,7 @@
 ---
-description: Um schema PostgreSQL por banco; sem schema por bounded context salvo pedido explícito
-alwaysApply: true
+description: SQL e migrações — um schema por instância PostgreSQL; sem schema por módulo salvo pedido explícito
+alwaysApply: false
+globs: "**/*.{sql,xml}"
 ---
 
 # Banco — um schema por instância

@@ -12,7 +12,16 @@
 
 ## Comando
 
-- `[comando]`
+- `[comando]` — unit obrigatório; ArchUnit / Playwright / audit só se constarem na IU (ver `validacao-sensores`)
+
+## Sensores opcionais (preencher só se a IU pedir)
+
+| Tema | ID teste / spec | Comando ou tag |
+|------|-----------------|----------------|
+| Segurança | | |
+| Arquitetura | | |
+| UI/UX | | |
+| Performance | | |
 
 ## Estado após o tester
 

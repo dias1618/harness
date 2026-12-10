@@ -1,6 +1,6 @@
 ---
-description: O tester grava teste unitário da regra no próprio projeto
-alwaysApply: true
+description: Use no ciclo harness quando o tester escreve ou altera testes unitários da regra de negócio no projeto
+alwaysApply: false
 ---
 
 # Testes do tester

@@ -1,6 +1,6 @@
 ---
-description: Integrações externas em dev com adaptador fake (como código em log); implementação real só em prod quando o produto fechar.
-alwaysApply: true
+description: Use ao especificar ou implementar OAuth, e-mail, pagamento ou API externa — dev fake, prod real
+alwaysApply: false
 ---
 
 # Integração externa — dev fake, prod real

@@ -1,6 +1,7 @@
 ---
-description: Testes automatizados isolados — sem gravar lixo em dev, prod ou ambiente compartilhado
-alwaysApply: true
+description: Testes automatizados com banco ou storage isolado — nunca poluir dev ou ambiente compartilhado
+alwaysApply: false
+globs: "**/*{test,spec}*.{java,kt,ts,tsx,js,jsx,py,go},**/src/test/**,**/__tests__/**,**/test/**"
 ---
 
 # Testes sem resíduos persistentes

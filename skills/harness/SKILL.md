@@ -1,6 +1,6 @@
 ---
 name: harness
-description: Orquestra o ciclo #harness — caminho curto (developer e validação) ou completo (architect, tester, developer, reviewer, e designer se houver tela). No portão AGUARDANDO_TESTE sugere título e descrição de commit (pessoa commita por fora; ver templates/commit-sugerido.md). Cria o README do projeto quando não existir e o mantém com informe geral, tecnologias, principais bibliotecas e como colocar no ar. Use quando a sessão harness estiver ligada nesta conversa (primeira mensagem com #harness ou retomada em conversa nova), ao seguir .cursor/memoria/estado.md com status ativo, ou ao retomar IU; não exija #harness em todo turno. Não use se o projeto tiver .cursor/workflows/00-orquestrador-harness.md.
+description: Orquestra o ciclo harness (sempre ativo em projetos de produto) — caminho curto (developer e validação) ou completo (architect, tester, developer, reviewer, e designer se houver tela). No portão AGUARDANDO_TESTE sugere título e descrição de commit (pessoa commita por fora; ver templates/commit-sugerido.md). Cria o README do projeto quando não existir e o mantém com informe geral, tecnologias, principais bibliotecas e como colocar no ar. Leia em todo turno com workspace de app aberto; pausa só com CANCELADO em estado.md. Não use se o projeto tiver .cursor/workflows/00-orquestrador-harness.md.
 ---
 
 # Harness
@@ -11,15 +11,15 @@ description: Orquestra o ciclo #harness — caminho curto (developer e validaç�
 
 1. Se existir `.cursor/workflows/00-orquestrador-harness.md` no projeto aberto, pare esta skill e siga o arquivo do projeto.
 2. Se a raiz do workspace for `~/.cursor`, não crie requisito nem memória aqui. Diga para abrir o projeto do produto.
-3. Sem `.cursor/context/projeto.md`, pare e pergunte no formulário, como pergunta aberta. Não invente produto.
+3. Sem `.cursor/context/projeto.md`, copie `skills/harness/templates/bootstrap/.cursor/` para o projeto ou pergunte no formulário. Não invente produto.
 4. Leia `.cursor/memoria/estado.md` quando existir. É a memória da sessão, não o chat.
 5. Na raiz do projeto, sempre manter o README dessa forma ou criá-lo quando não existir. Dessa forma: informe geral sobre o projeto, indicando suas tecnologias, principais bibliotecas, e também como colocar esse projeto no ar. Senha e segredo não entram no arquivo.
 
-## Sessão na conversa
+## Ativação
 
-`#harness` na **primeira** mensagem que liga o harness neste chat (ou na primeira de uma **conversa nova** ao retomar `estado.md`). Enquanto a sessão estiver ligada, leia e siga esta skill em **todo turno** da conversa, mesmo sem a tag — respostas de portão, status, Seguir e etapas delegadas.
+O harness está **sempre ligado** (rule `01-gatilhos-harness`). Leia e siga esta skill em **todo turno** com workspace de produto aberto. `#harness` é opcional e não altera o comportamento.
 
-Sessão **desligada** quando: ainda não houve `#harness` neste chat; `estado.md` com `CANCELADO`; ou a pessoa escolheu encerrar após `APROVADO`. Fora de sessão ligada, pedido sem `#harness` fica fora do ciclo. Cancelamento explícito grava `CANCELADO` e desliga a sessão.
+**Pausa** só quando `estado.md` do projeto tiver `CANCELADO` (cancelamento explícito da IU). Encerrar o chat após `APROVADO` não desliga o harness — retome em conversa nova pelo `estado.md` ou pela próxima IU. Cancelamento explícito grava `CANCELADO` e para a delegação até nova IU.
 
 ## Caminho
 

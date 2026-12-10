@@ -1,6 +1,6 @@
 ---
-description: Cada função entregue para teste já é código de produção final
-alwaysApply: true
+description: Use no ciclo harness na implementação — entrega para teste já é código de produção final, sem fake só para verde
+alwaysApply: false
 ---
 
 # Código real por função

@@ -1,6 +1,7 @@
 ---
-description: Tema e paleta no mesmo sistema entre front e mobile
-alwaysApply: true
+description: Tema e paleta convergentes entre front web e mobile ao editar UI
+alwaysApply: false
+globs: "**/*.{tsx,jsx,vue,svelte,css,scss,dart}"
 ---
 
 # Tema entre front e mobile

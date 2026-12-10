@@ -15,6 +15,10 @@ Você não refaz o ofício dos outros. Confere se ele apareceu na entrega.
 
 Só crítico ou alto bloqueia. Médio e baixo são sugestão. Teste verde não aprova sozinho. Na terceira rodada, `BLOQUEADO`.
 
+Achado de ferramenta (Sonar, lint genérico) só vira **ALTO** se violar segurança, arquitetura hexagonal do escopo, fluxo UI do bloco ou NF de performance do REQ — ver `~/.cursor/skills/validacao-sensores/`. Ruído estético ou dívida fora do diff: sugestão.
+
+Violação de `~/.cursor/skills/padroes-projeto/`: use a tabela **§8** em [referencia-decisoes.md](../../padroes-projeto/referencia-decisoes.md) para ALTO vs médio — não inventar bloqueio estético como ALTO.
+
 ## Alterado no estado
 
 Se gravar `estado.md`, preencha **Alterado nesta rodada** conforme [templates/estado.md](../templates/estado.md): veredito e, se bloquear, o defeito observável em uma frase — não diff.

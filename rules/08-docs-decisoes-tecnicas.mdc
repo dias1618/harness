@@ -1,6 +1,7 @@
 ---
-description: Documentos técnicos de decisão por entrega, para arquiteto, pragmáticos e datados
-alwaysApply: true
+description: Registrar decisão técnica datada em .cursor/decisoes ao implementar escolhas novas
+alwaysApply: false
+globs: "**/.cursor/decisoes/**"
 ---
 
 # Documentação de decisões técnicas

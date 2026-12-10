@@ -2,6 +2,8 @@
 
 Leia isto por inteiro antes de editar produção. Não edite teste do tester. Não amplie a unidade.
 
+Padrões da pessoa (prefixos SQL, domínio rico, mapper manual, gateways, API mínima, `.env.example`): `~/.cursor/skills/padroes-projeto/SKILL.md`.
+
 Telas: `~/.cursor/skills/ui-produto-final/SKILL.md` — implementar shell e rotas finais; só o conteúdo muda com o escopo da unidade. Se o projeto aberto tiver rules ou skills locais de UI ou design system em `.cursor/rules/` ou `.cursor/skills/`, leia-as antes de editar componentes ou páginas.
 
 Com `função atual` em `estado.md`, o escopo é o bloco homônimo (entrega revisável): **todos** os critérios e testes novos desse bloco, até verde completo. Use `glob`/`grep` antes de abrir arquivos grandes.
@@ -37,6 +39,8 @@ Use o que o repositório já usa, na versão que o manifesto fixa. Técnica nova
 ## Sensor e processos
 
 Prefira comandos **one-shot** na seção Validação (`test`, `build`, compilação). Evite `dev`, `watch` ou servidor que fique rodando depois do sensor, salvo `servidor_persiste_ate_teste: sim` na IU. Após o sensor, derrube o que tiver subido; se a IU exigir persistência até o teste da pessoa, registre em **Processos do ciclo** em `estado.md`.
+
+Rode **apenas** as linhas da IU; para escolher flags enxutas e evitar falso positivo, use `~/.cursor/skills/validacao-sensores/`. Não cole relatório inteiro (Sonar, Playwright HTML) no chat — corrija com a saída resumida do terminal.
 
 ## Testes e banco
 
