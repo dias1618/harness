@@ -53,6 +53,8 @@ Uma fase por vez, com contexto mínimo:
 - Caminhos de REQ, IU, ADR, contrato visual, plano, handoff ou revisão.
 - Status e rodada.
 - Proibições: developer não edita teste do tester; architect, designer e reviewer não editam código de produção; reviewer e designer visual não recebem o resumo do developer como evidência.
+- `model` na Task: slug da lista vigente, adequado ao papel (ver tabela em [SKILL.md](../SKILL.md) § Delegação). Não dependa de modelo fixo no frontmatter do subagente.
+- Cota ou limite no modelo escolhido: fallback automático conforme [SKILL.md](../SKILL.md) § Delegação (limite de modelo); só `BLOQUEADO` após esgotar alternativas da lista.
 
 Não cole o corpo dos documentos nem recapitule o chat. Mantenha **Processos do ciclo** em `estado.md` alinhado ao que o agente deixou rodando (ou `Nenhum`). Espere o cartão. `Preciso de você: nenhuma` segue e não abre formulário — inclusive entre tester e developer da mesma entrega. Entrega em `AGUARDANDO_TESTE` não é `nenhuma`: o cartão descreve o fluxo completo; em seguida mostre título e descrição de **Commit sugerido** em `estado.md` (rótulo `Sugestão de commit (você commita por fora):`); o formulário abre no mesmo turno. Qualquer pergunta vai para a pessoa. Pergunta aberta interrompe a delegação. Um papel não responde dúvida de outro e não abre o formulário. O pai lê `Alterado nesta rodada` e `Preciso de você` em **Último cartão** de `estado.md` (e o cartão devolvido) e Perguntas abertas; monta o AskQuestion com o resumo **sem rótulo**, depois `Preciso de você:`, em cada `prompt`, antes das opções.
 

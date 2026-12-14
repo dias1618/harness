@@ -20,6 +20,8 @@ Detalhe humano do ciclo: [skills/harness/GUIA.md](skills/harness/GUIA.md).
 | [skills/harness/](skills/harness/) | Ciclo architect → tester → developer → reviewer (+ designer) |
 | [skills/validacao-sensores/](skills/validacao-sensores/) | Sensores na § Validação da IU |
 | [skills/padroes-projeto/](skills/padroes-projeto/) | Padrões técnicos e UX da pessoa |
+| [skills/filosofia-ux-visual/](skills/filosofia-ux-visual/) | Filosofia de fluxo e visual (tokens no contrato de cada app) |
+| [guards/ux-produto.md](guards/ux-produto.md) | Checklist ALTO/médio para telas |
 
 ## Outra máquina
 

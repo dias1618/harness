@@ -1,6 +1,6 @@
 # Sensores — UI e UX
 
-Foco: **fluxo utilizável, contrato visual e acessibilidade essencial** — alinhado a `ui-produto-final`, designer e rules `04`/`09`.
+Foco: **fluxo utilizável, contrato visual e acessibilidade essencial** — alinhado a `ui-produto-final`, `filosofia-ux-visual`, `guards/ux-produto.md`, designer e rules `04`/`09`/`20`/`21`.
 
 ## O que bloqueia (ALTO)
 

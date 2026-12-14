@@ -116,16 +116,19 @@ Documentar no README: roles, grants, qual processo usa qual usuário. A aplicaç
 
 ---
 
-## 6. UI e UX (complementa designer e `ui-produto-final`)
+## 6. UI e UX (complementa designer, `ui-produto-final` e `filosofia-ux-visual`)
 
+- Filosofia detalhada (fluxo, shell 840px, estados, tema completo, anti-padrões): `~/.cursor/skills/filosofia-ux-visual/SKILL.md`; checklist de revisão: `~/.cursor/guards/ux-produto.md`.
+- **Função núcleo na frente** — home de negócio após onboarding/login; satélites no menu.
+- **Uma ação primária** por rota; sessão em andamento visível na nav quando o domínio tiver.
 - **Responsivo** até largura de celular; componentes do **mesmo design system** em todos os breakpoints.
 - **Shell por superfície** (não copiar layout web no mobile):
-  - **Web (tablet/desktop):** navegação primária em **menu lateral** (colapsável).
-  - **Mobile (largura estreita):** **drawer** acessível por ícone **ou** barra inferior com destinos principais — mesma árvore de rotas, **ergonomia de toque**, não sidebar fixa espremida.
-- Visual **minimalista**; até **três cores de marca** + neutros + cores **semânticas** de feedback (sucesso/erro/aviso), documentadas no contrato visual.
-- Telas **finais** desde o início; primeira visita autoexplicativa.
-- Cadastros “básicos” equivalentes: mesmo fluxo salvar, voltar, excluir com confirmação, vazio/erro/carregando.
-- **Componentes compartilhados:** botões, tabelas, saída, modais, confirmações, abas — documentados no contrato ou design system local.
+  - **Web (tablet/desktop):** navegação primária em **menu lateral** (colapsável ou fixa); conteúdo de lista **centralizado** (~560–640px).
+  - **Mobile (largura estreita):** **drawer** acessível por ícone **ou** barra inferior com destinos principais — mesma árvore de rotas, **ergonomia de toque**, não sidebar fixa espremida; telas filhas só com voltar.
+- Visual **minimalista**; até **três cores de marca** + neutros + cores **semânticas** de feedback (sucesso/erro/aviso), documentadas no contrato visual; tema cobre cards/inputs/chips, não só a barra superior.
+- Telas **finais** desde o início; onboarding em tela cheia sem nav quando houver primeira visita.
+- Cadastros “básicos” equivalentes: mesmo fluxo salvar, voltar, excluir com confirmação, vazio com `EmptyState` + CTA quando couber.
+- **Componentes compartilhados:** `EmptyState`, barra de ação fixa, cards de lista, seções de configuração — documentados no contrato ou design system local.
 
 ---
 
@@ -146,7 +149,8 @@ O reviewer usa esta tabela; não inventar ALTO fora dela.
 | Severidade | Exemplos no diff do bloco |
 |------------|---------------------------|
 | **ALTO** | App runtime com DDL; front envia auditoria em write; schema PostgreSQL extra sem ADR; regra de negócio crítica só no use case; upload sem validação; violação clara de auth do REQ; usuário app com grant DDL |
-| **Médio** | Prefixo de coluna omitido em campo novo; quarto “cor de marca” fora do contrato; MapStruct na borda de domínio sem ADR; GET reutilizado expondo campo sensível |
+| **Médio** | Prefixo de coluna omitido em campo novo; quarto “cor de marca” fora do contrato; tema só na AppBar com telas novas em default do framework; vazio sem copy de produto; MapStruct na borda de domínio sem ADR; GET reutilizado expondo campo sensível |
+| **ALTO (UX)** | Hub/rota de engenharia; sidebar fixa em largura de telefone; fluxo do bloco inutilizável; função núcleo substituída por hub de atalhos; ação primária inacessível — ver `guards/ux-produto.md` |
 | **Baixo / sugestão** | Nome de variável; débito fora do escopo; preferência estética sem contrato |
 
 ---
@@ -158,3 +162,7 @@ _Itens adicionados depois entram aqui, com data opcional._
 ### 2026-12-10 — Refinamentos pós-crítica
 
 - §0 simplificação; §1 leitura view vs CQRS; §6 shell mobile; §8 severidade revisão; mappers e observabilidade ajustados.
+
+### 2026-12-13 — Filosofia UX/visual (Lista Mercado → global)
+
+- Skill `filosofia-ux-visual`; rules `20`–`21`; guard `guards/ux-produto.md`; §6 e §8 alinhados.

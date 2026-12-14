@@ -1,0 +1,32 @@
+---
+description: Fluxo na ordem do pensamento, função núcleo na frente e uma ação primária por tela
+alwaysApply: false
+globs: "**/*.{tsx,jsx,vue,svelte,dart}"
+---
+
+# Fluxo e hierarquia UX
+
+Complementa `ui-produto-final` e a skill `~/.cursor/skills/filosofia-ux-visual/`.
+
+## Ordem e foco
+
+- A sequência de telas segue como a pessoa **pensa** a tarefa, não a ordem de implementação.
+- A **função núcleo** do produto é o destino após onboarding ou login (home de negócio), não um hub de atalhos de engenharia.
+- **Uma ação primária** por rota (FAB, barra fixa inferior ou CTA único no vazio). Secundárias em menu, chips ou overflow.
+
+## Navegação
+
+- Mesma árvore de rotas em todas as larguras; **ergonomia diferente** abaixo e acima do breakpoint do projeto (referência global: 840px).
+- Telas empilhadas (detalhe, fluxo filho): **voltar** na barra superior; sem drawer nesse nível.
+- Rota ativa destacada na nav; sessão em andamento (rascunho, compra, fila) visível no menu quando o domínio tiver esse conceito.
+
+## Estados e destrutivas
+
+- Vazio, carregando e erro fazem parte do fluxo — mensagem de **produto** e CTA só quando o fluxo natural começa naquela tela.
+- Erro de campo ao lado do campo; confirmação para excluir ou cancelar sessão.
+
+## Proibido no fluxo
+
+- Rotas ou telas só para validar entrega (`/test`, hub de IU).
+- CTA em estado vazio que contorna o domínio (ex.: criar registro histórico sem passar pelo fluxo núcleo).
+- Múltiplas ações primárias competindo na mesma rota.

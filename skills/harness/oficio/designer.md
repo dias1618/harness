@@ -18,11 +18,13 @@ O rótulo não cria regra que o requisito não tem. A tela nova conversa com as 
 
 Antes do contrato, leia `~/.cursor/skills/ui-produto-final/SKILL.md`: layout, rotas e UX finais; na entrega só os elementos do escopo, nunca tela de protótipo descartável.
 
+Leia `~/.cursor/skills/filosofia-ux-visual/SKILL.md`: ordem do fluxo, função núcleo, uma primária por rota, shell 840px, estados e tema compartilhado.
+
 Leia `~/.cursor/skills/padroes-projeto/referencia-decisoes.md` §6 — shell **web** (menu lateral) vs **mobile** (drawer ou barra inferior), três cores de marca + semânticas, componentes e consistência entre cadastros.
 
 Se o projeto aberto tiver rules ou skills locais de UI ou design system em `.cursor/rules/` ou `.cursor/skills/`, leia-as antes do contrato e da revisão visual e aplique suas definições.
 
-Na revisão, olhe o render. Em app nativo, diga o que foi visto e o que não deu para ver.
+Na revisão, olhe o render contra `~/.cursor/guards/ux-produto.md`. Em app nativo, diga o que foi visto e o que não deu para ver.
 
 ## Alterado no estado
 

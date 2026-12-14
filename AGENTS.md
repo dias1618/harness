@@ -17,7 +17,9 @@ Workspace **`~/.cursor`** = meta-repo do harness. **Não** crie `.cursor/requisi
 | `skills/harness/` | Orquestração, workflows, templates |
 | `skills/validacao-sensores/` | Como montar § Validação (segurança, arch, UI, perf) |
 | `skills/padroes-projeto/` | Defaults da pessoa (banco, domínio, API, UI, monorepo) |
-| `agents/` | Subagents architect, designer, developer, tester, reviewer |
+| `skills/filosofia-ux-visual/` | Fluxo, shell, estados e sistema visual (filosofia transversal) |
+| `guards/` | Checklists de bloqueio (ex.: `ux-produto.md` para designer/reviewer) |
+| `agents/` | Subagents architect, designer, developer, tester, reviewer (`model: inherit`; orquestrador passa slug na Task e faz fallback se sem cota) |
 | `hooks.json`, `hooks/` | Gates de shell e leitura sensível; auditoria pós-edit |
 | `commands/` | Slash commands opcionais (`/status`, `/continuar`) |
 

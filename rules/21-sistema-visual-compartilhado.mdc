@@ -1,0 +1,36 @@
+---
+description: Tema completo, tokens de marca e componentes compartilhados em telas web e mobile
+alwaysApply: false
+globs: "**/*.{tsx,jsx,vue,svelte,css,scss,dart}"
+---
+
+# Sistema visual mínimo completo
+
+Paleta e domínio vêm do contrato do projeto (`IU-*-ui`, `projeto.md`). Esta rule define **como** aplicar.
+
+## Tema
+
+- Cores, tipografia, raio e densidade ficam no **arquivo de tema** (ou design tokens) — não espalhar hex ad hoc em telas.
+- O tema cobre **cards, campos, chips e listas**, não só a barra superior e o FAB.
+- Até **três cores de marca** + neutros + cores semânticas de feedback.
+
+## Espaço e toque
+
+- Padding de página ~16; raio de card/campo **12**; modais/sheets **16** no topo.
+- Alvos tocáveis **≥ 48** de altura em mobile.
+
+## Componentes
+
+- Reutilizar padrões do app (`EmptyState`, cards de lista nomeados, barra de ação fixa, cabeçalho de seção) em vez de primitivos do framework sem estilo.
+- Uma estratégia de elevação no app: borda sutil **ou** sombra leve, não misturar ao acaso.
+- Em linha de lista: **swipe destrutivo ou menu overflow**, não redundância dos dois para a mesma ação.
+
+## Visual
+
+- Minimalista, calmo, profissional (rule `04-layout-tela`).
+- Sem gradientes chamativos; vazios com ícone em container de marca, não página em branco com botões soltos.
+
+## Web vs mobile
+
+- Conteúdo de leitura centralizado em larguras grandes (~560–640px).
+- Não fixar sidebar de desktop em largura de telefone.

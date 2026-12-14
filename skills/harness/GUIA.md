@@ -114,7 +114,7 @@ Processo desta máquina, igual para todos os projetos:
 - `~/.cursor/skills/harness/` — este guia, workflows e modelos em branco
 - `~/.cursor/skills/validacao-sensores/` — orientação a ferramentas (segurança, arquitetura, UI/UX, performance) na § Validação da IU
 - `~/.cursor/skills/padroes-projeto/` — decisões técnicas e de UX padrão da pessoa (banco, domínio, API, monorepo); extensível em `referencia-decisoes.md`
-- `~/.cursor/agents/` — os cinco papéis
+- `~/.cursor/agents/` — os cinco papéis (frontmatter `model: inherit`; a cada delegação o orquestrador informa o melhor slug na Task e, se bater limite de cota, tenta outros da lista — ver SKILL.md § Delegação)
 - `~/.cursor/hooks.json` e `~/.cursor/hooks/` — bloqueio de comando destrutivo
 
 Documento e memória de um projeto ficam no `.cursor` desse projeto, nunca em `~/.cursor`:

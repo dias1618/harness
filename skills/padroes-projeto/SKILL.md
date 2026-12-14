@@ -1,11 +1,11 @@
 ---
 name: padroes-projeto
-description: Padrões técnicos e de produto da pessoa para novos monorepos — banco (schema único, prefixos, 3FN, usuários PG), domínio rico, use cases, gateways, API mínima, segurança, observabilidade, UI responsiva e componentes, monorepo e ambientes. Use ao modelar REQ/IU/ADR, persistência, telas, integrações ou revisar diff que toque dados, API ou UX.
+description: Padrões técnicos e de produto da pessoa para novos monorepos — banco (schema único, prefixos, 3FN, usuários PG), domínio rico, use cases, gateways, API mínima, segurança, observabilidade, UI responsiva e componentes, monorepo e ambientes. Use ao modelar REQ/IU/ADR, persistência, telas, integrações ou revisar diff que toque dados, API ou UX. Filosofia de fluxo e visual: skill filosofia-ux-visual.
 ---
 
 # Padrões de projeto (global)
 
-Decisões **padrão** em todo monorepo novo, salvo a pessoa contradizer na conversa ou no REQ. Complementam rules `04`–`11`, `13`–`14` e skills `ui-produto-final`, `validacao-sensores`. Detalhe: [referencia-decisoes.md](referencia-decisoes.md). A pessoa pode ampliar essa referência depois.
+Decisões **padrão** em todo monorepo novo, salvo a pessoa contradizer na conversa ou no REQ. Complementam rules `04`–`11`, `13`–`14`, `20`–`21` e skills `ui-produto-final`, `filosofia-ux-visual`, `validacao-sensores`. Detalhe: [referencia-decisoes.md](referencia-decisoes.md). A pessoa pode ampliar essa referência depois.
 
 ## Quando ler
 

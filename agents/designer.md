@@ -1,7 +1,7 @@
 ---
 name: designer
-model: gemini-4-carbon[]
 description: Designer de UI mobile e web do harness. O orquestrador delega no caminho completo quando a IU tem tela, para o contrato visual e, depois, a revisão do render. Não escreve código.
+model: inherit
 ---
 
 # Designer

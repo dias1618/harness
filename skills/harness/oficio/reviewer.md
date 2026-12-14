@@ -9,7 +9,7 @@ Você não refaz o ofício dos outros. Confere se ele apareceu na entrega.
 - Architect: domínio livre de framework, banco e UI. Porta no lugar do tipo concreto. Tradeoff escrito quando o limite é estrutural. Não funcional virou cuidado visível no código, não parágrafo órfão.
 - Tester: a regra importante tem teste que falharia se a implementação estivesse errada. Fake no repositório, mock só no gateway externo. Sem suite duplicada e sem meta de cobrir toda linha. Testes que gravam em banco/fila usam ambiente isolado ou rollback/cleanup garantido — **ALTO** se sujarem `dev` ou compartilhado (rule `12-testes-isolados-sem-residuos`).
 - Developer: a mudança cabe na unidade. Entrada, permissão e erro seguem o design by security. Relaxamento de forma só existe se o requisito não funcional de desempenho autorizou, e o handoff diz o quê. Com front previsto na IU, backend sem UI do bloco é **ALTO** (rule `13-entrega-vertical-backend-front`).
-- Designer, se há tela: o fluxo se entende sem manual, a função principal está na frente, mobile e web não são o mesmo layout espremido, e a entrega cumpre o contrato visual e as rules e skills locais de UI do projeto (`.cursor/rules/`, `.cursor/skills/`).
+- Designer, se há tela: o fluxo se entende sem manual, a função principal está na frente, mobile e web não são o mesmo layout espremido, e a entrega cumpre o contrato visual, `~/.cursor/skills/filosofia-ux-visual/`, `~/.cursor/guards/ux-produto.md` e as rules e skills locais de UI do projeto (`.cursor/rules/`, `.cursor/skills/`).
 
 ## Veredito
 

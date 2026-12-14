@@ -36,6 +36,29 @@ Com `APROVADO` na IU, pare e abra o formulário da conversa nova (ver `00-conver
 
 Passe ao subagente apenas: pedido em uma frase; caminhos de `estado.md`, REQ, IU, plano, handoff ou revisão; status; `função atual`; rodada; proibições. Sem resumo do chat, sem corpo de REQ, IU, handoff ou diff.
 
+Em cada delegação Task para `architect`, `designer`, `tester`, `developer` ou `reviewer`, informe `model` com slug da lista disponível na sessão. Esse parâmetro sobrescreve o frontmatter do subagente (`model: inherit` nos arquivos em `~/.cursor/agents/` é só fallback). Escolha o melhor para a fase, não copie o modelo do chat pai:
+
+| Papel | Foco | Escolha |
+|-------|------|---------|
+| architect | REQ, IU, ADR, elicitação | Raciocínio forte (**high** / **xhigh**); contexto amplo se os artefatos forem grandes |
+| designer | Contrato e revisão visual | Boa saída visual / multimodal; na revisão de render, priorize visão |
+| tester | Testes unitários em RED | Modelo rápido de código (ex. variante **fast** quando listada) |
+| developer | Produção e sensor | Código padrão não-fast ou equivalente “standard” da lista |
+| reviewer | Diff, REQ, regras | Raciocínio + contexto largo para o tamanho do diff |
+
+Se o slug ideal não estiver na lista, use o mais próximo na mesma família. Modelo pedido explicitamente pela pessoa na mensagem prevalece.
+
+### Limite ou indisponibilidade de modelo
+
+Se a Task falhar ou o subagente não rodar por **cota, limite de uso, rate limit, plano, bloqueio da equipe ou modelo indisponível** (mensagem da ferramenta ou do cartão da task mencionando limite, quota, cap, unavailable, blocked), **não pare na primeira falha** e **não repita o mesmo slug**.
+
+1. Confirme que o erro é de modelo/plano (não erro de prompt ou rede transitória isolada).
+2. Escolha outro slug **ainda listado** na sessão, adequado ao mesmo papel: mesma família em tier menor (**xhigh** → **high** → **medium** → **low**); para código, outra variante Composer (**fast** ↔ standard); para raciocínio ou visão, troque de família (ex. Claude → GPT → Grok → Gemini) mantendo o foco da tabela acima.
+3. Reenvie a Task com o **mesmo** contexto mínimo e o novo `model`. Até **quatro tentativas** por papel neste turno, sem repetir slug: três slugs distintos da lista; na **quarta**, se as três falharem por limite, omita `model` na Task (herda o do chat pai).
+4. Só depois das quatro: grave `BLOQUEADO` em `estado.md`, cartão explicando que nenhum modelo rodou o papel, e abra o formulário (infraestrutura — não é falha de implementação). Não invente slug fora da lista.
+
+Fallback bem-sucedido: uma frase em **Alterado nesta rodada** (modelo pedido sem cota → modelo que rodou). A pessoa não precisa escolher modelo no formulário.
+
 O subagente grava o artefato no `.cursor/` do projeto e devolve só o cartão em [templates/cartao-humano.md](templates/cartao-humano.md). Se `Preciso de você` for `nenhuma`, continue (tester → developer na mesma entrega). Entrega em `AGUARDANDO_TESTE` não é `nenhuma`: pare, mostre o cartão com o fluxo completo para experimentar, depois a **sugestão de commit** lida de `estado.md` ([commit-sugerido.md](templates/commit-sugerido.md)), e abra o formulário. Sem commit e sem pergunta de Git. Pergunta aberta interrompe a delegação. Um papel não responde dúvida de outro e não abre o formulário.
 
 ## Portões

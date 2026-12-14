@@ -71,4 +71,4 @@ Auth antes de pedidos: login no shell; pós-login na **home de negócio**; criar
 - [ ] Ação principal da tela segue hierarquia de produto?
 - [ ] Nada de layout "temporário" que o designer não aprovaria em release?
 
-Rule: `~/.cursor/rules/09-ui-produto-final.mdc`.
+Rules: `~/.cursor/rules/09-ui-produto-final.mdc`. Filosofia de fluxo e sistema visual: `~/.cursor/skills/filosofia-ux-visual/`; revisão: `~/.cursor/guards/ux-produto.md`.
